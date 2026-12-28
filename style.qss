@@ -42,6 +42,12 @@ QMenu::item {
   color: #c7d0da;
 }
 
+/* Os menus da biblioteca também contêm checkboxes como widgets. */
+QMenu QCheckBox {
+  color: #c7d0da;
+  background-color: transparent;
+}
+
 /* Força bruta: O texto não passa daqui! */
 QMenu::item {
   padding: 6px 24px 6px 36px;
@@ -148,6 +154,14 @@ WPushButton[value="1"]:hover {
   padding: 0;
   /* Borda invisível por padrão, as layers pintam abaixo */
   border-bottom: 1px solid transparent;
+}
+
+#Decks {
+  qproperty-layoutAlignment: 'AlignVCenter';
+}
+
+#DeckTitleWrapper {
+  qproperty-layoutAlignment: 'AlignVCenter';
 }
 
 #DeckTitle {
@@ -278,11 +292,16 @@ WPushButton[value="1"]:hover {
   font-weight: bold;
 }
 
-#DeckBPMWrapper,
-#DeckBPMRangePercent {
-  border: 1px solid #252A30;
+#DeckBPMRangePercent,
+#DeckPitchValue {
+  qproperty-layoutAlignment: 'AlignCenter';
   background-color: transparent;
-  margin: 2px 0px;
+}
+
+#DeckBPMTitle {
+  color: #7A8694;
+  font-size: 12px;
+  font-weight: bold;
 }
 
 #BPMRangePlusMinus,
@@ -505,7 +524,7 @@ WEffectSelector::checked {
 #HotcueBankTitle {
   border-bottom: 1px solid #6a6a6a;
   color: #ffffff;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: bold;
   margin: 0 1px 1px 1px;
   padding: 0 0 1px 0;
@@ -644,6 +663,18 @@ WEffectSelector::checked {
   selection-color: #000000;
 }
 
+#LibraryWrapper WTrackTableView {
+  font-size: 16px;
+}
+
+#DeckVuMeters { background-color: #15191d; }
+#DeckVuLabel {
+  color: #aeb9c3;
+  font-size: 13px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignHCenter | AlignVCenter';
+}
+
 /* ===================================================
    🎯 FOCO VISUAL: TABELA DE MÚSICAS E SIDEBAR
    =================================================== */
@@ -670,25 +701,62 @@ WSearchLineEdit QListView {
   /* Texto preto para dar contraste e leitura perfeita em cima do ciano */
 }
 
-/* Quando a área das pastas (Sidebar) estiver selecionada/ativa */
-#LibraryWrapper WLibrarySidebar:focus {
-  /* Substitui a borda normal pela borda ciano brilhante */
-  border: 1px solid #00FFFF;
+/* Library navigation for touch. */
+#LibrarySidebar {
+  background-color: #17191d;
+  color: #e9edf1;
+  border: 1px solid #353a42;
+  font-size: 15px;
+  show-decoration-selected: 1;
+  qproperty-indentation: 30;
+  qproperty-iconSize: 22px 22px;
+  selection-background-color: #263e46;
+  selection-color: #f1f5f7;
 }
 
-#LibraryWrapper WLibrarySidebar {
-  alternate-background-color: #1a1a1a;
-  background-color: #1a1a1a;
-  border-left: 0;
-  border-right: 1px solid #353535;
-  color: #ffffff;
-  /* font-weight: bold; */
-  selection-background-color: #00FFFF;
-  selection-color: #000000;
-  /* text-transform: uppercase; */
-  /* padding-left: 5px; */
-  /* Descola o texto da borda esquerda */
+#LibrarySidebar:focus {
+  border: 1px solid #00e5ed;
+}
 
+#LibrarySidebar::item {
+  height: 38px;
+  padding: 2px 6px;
+  border-bottom: 1px solid #30343a;
+}
+
+#LibrarySidebar::item:hover {
+  background-color: #292e35;
+}
+
+#LibrarySidebar::item:selected {
+  background-color: #263e46;
+  color: #f1f5f7;
+  border-left: 3px solid #00e5ed;
+}
+
+#LibrarySidebar::branch {
+  background-color: #17191d;
+  border-bottom: 1px solid #30343a;
+}
+
+#LibrarySidebar::branch:selected {
+  background-color: #263e46;
+}
+
+#LibrarySidebar::branch:has-children:closed {
+  image: url(skin:icons/sidebar_right.svg);
+}
+
+#LibrarySidebar::branch:has-children:open {
+  image: url(skin:icons/sidebar_down.svg);
+}
+
+#LibrarySidebar::branch:selected:has-children:closed {
+  image: url(skin:icons/sidebar_right.svg);
+}
+
+#LibrarySidebar::branch:selected:has-children:open {
+  image: url(skin:icons/sidebar_down.svg);
 }
 
 
@@ -812,13 +880,12 @@ WSearchLineEdit QListView {
   margin-right: 4px;
   padding: 0;
   border-radius: 2px;
-  qproperty-layoutAlignment: 'AlignTop';
 }
 
 #WaveformInfo_Header {
   background-color: #2A2D35;
   border-bottom: 2px solid #FF5500;
-  min-height: 18px;
+  min-height: 26px;
   padding: 2px 5px 1px 5px;
 }
 
@@ -828,7 +895,7 @@ WSearchLineEdit QListView {
 
 #WaveformInfo_Title {
   color: #FFFFFF;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: bold;
   text-transform: uppercase;
 }
@@ -839,9 +906,9 @@ WSearchLineEdit QListView {
   background-color: #343434;
   margin: 0px;
   /* VAR: Margem zero para não roubar espaço vertical */
-  min-height: 23px;
+  min-height: 32px;
   /* VAR: Baixámos de 30px para 24px */
-  max-height: 23px;
+  max-height: 32px;
   padding: 1px 2px;
   qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
   border-top: 1px solid #454545;
@@ -849,13 +916,12 @@ WSearchLineEdit QListView {
 
 /* 2. Linhas de Botões de Hardware (Sync e Quantize) -> Teto rebaixado para 28px */
 #WaveformInfo_Sync_Container,
+#WaveformInfo_Keylock_Container,
 #WaveformInfo_Quantize_Container {
   background-color: #343434;
   margin: 0px;
   /* VAR: Margem zero! */
-  min-height: 28px;
-  /* VAR: Baixámos de 34px para 28px (apenas 2px de folga para os botões de 26px) */
-  max-height: 28px;
+  min-height: 40px;
   padding: 1px 0px;
   qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
   border-top: 1px solid #454545;
@@ -863,15 +929,15 @@ WSearchLineEdit QListView {
 
 #WaveformInfo_RowLabel {
   color: #A0AAB5;
-  font-size: 10px;
+  font-size: 13px;
   padding-right: 0;
   text-transform: uppercase;
 }
 
 #WaveformInfo_LabelCell {
   margin: 0;
-  max-width: 30px;
-  min-width: 30px;
+  max-width: 40px;
+  min-width: 40px;
   padding: 2px;
   qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
 }
@@ -884,7 +950,7 @@ WSearchLineEdit QListView {
 
 /* VAR: Limpo o código morto do Bars */
 #WaveformInfo_Key {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
   color: #00FF44;
 }
@@ -892,7 +958,7 @@ WSearchLineEdit QListView {
 /* Ajuste para os números do Loop e Jump não cortarem */
 WBeatSpinBox {
   color: #FF5500;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: bold;
   background-color: transparent;
   border: 0;
@@ -910,7 +976,11 @@ WBeatSpinBox {
 /* ÍCONES E BOTÕES DA MATRIZ 3x2 (A MÁGICA ESTÁ AQUI)   */
 /* ---------------------------------------------------- */
 
-#WaveformInfo_KeylockButton {
+#WaveformInfo_MasterTempoButton {
+  image: url(skin:icons/bpm_locked.svg);
+}
+
+#WaveformInfo_SyncKeyButton {
   image: url(skin:icons/keylock.svg);
 }
 
@@ -918,12 +988,8 @@ WBeatSpinBox {
   image: url(skin:icons/quantize.svg);
 }
 
-#WaveformInfo_BeatlockButton {
-  image: url(skin:icons/bpm_locked.svg);
-}
-
-#WaveformInfo_HalfBeatShiftButton {
-  image: url(skin:icons/beats_later.svg);
+#WaveformInfo_RepeatButton {
+  image: url(skin:icons/repeat.svg);
 }
 
 #WaveformInfo_SyncButton {
@@ -937,25 +1003,25 @@ WBeatSpinBox {
 /* Os 6 Botões de Hardware (Tamanho cravado, nunca encolhem nem encavalam) */
 #WaveformInfo_SyncButton,
 #WaveformInfo_SyncLeaderButton,
-#WaveformInfo_KeylockButton,
+#WaveformInfo_MasterTempoButton,
+#WaveformInfo_SyncKeyButton,
 #WaveformInfo_QuantizeButton,
-#WaveformInfo_BeatlockButton,
-#WaveformInfo_HalfBeatShiftButton {
+#WaveformInfo_RepeatButton {
   background-color: #2a2a2a;
   border: 1px solid #4a4a4a;
 
-  /* A MURALHA: 26x26 cravados! (Não mexe aqui) */
-  min-width: 26px !important;
-  max-width: 26px !important;
-  min-height: 26px !important;
-  max-height: 26px !important;
+  /* Botões de deck para toque. */
+  min-width: 48px;
+  max-width: 48px;
+  min-height: 30px;
+  max-height: 30px;
 
   border-radius: 3px;
-  margin: 0px 4px;
+  margin: 0px;
   padding: 0px;
 
-  /* O AJUSTE FINO: Diminuímos o SVG de 18px para 15px! */
-  qproperty-iconSize: 15px 15px;
+  /* Tamanho dos ícones de deck. */
+  qproperty-iconSize: 18px 18px;
 }
 
 /* Highlight de TODOS os 6 botões (Armadura à prova de falhas) */
@@ -964,14 +1030,14 @@ WBeatSpinBox {
 #WaveformInfo_SyncLeaderButton[value="1"],
 #WaveformInfo_SyncLeaderButton[highlight="1"],
 #WaveformInfo_SyncLeaderButton:checked,
-#WaveformInfo_KeylockButton[value="1"],
-#WaveformInfo_KeylockButton[highlight="1"],
+#WaveformInfo_MasterTempoButton[value="1"],
+#WaveformInfo_MasterTempoButton[highlight="1"],
+#WaveformInfo_SyncKeyButton[value="1"],
+#WaveformInfo_SyncKeyButton[highlight="1"],
 #WaveformInfo_QuantizeButton[value="1"],
 #WaveformInfo_QuantizeButton[highlight="1"],
-#WaveformInfo_BeatlockButton[value="1"],
-#WaveformInfo_BeatlockButton[highlight="1"],
-#WaveformInfo_HalfBeatShiftButton[value="1"],
-#WaveformInfo_HalfBeatShiftButton[highlight="1"] {
+#WaveformInfo_RepeatButton[value="1"],
+#WaveformInfo_RepeatButton[highlight="1"] {
   background-color: #111111;
   border: 1px solid #00FF44;
 }
@@ -1043,3 +1109,490 @@ WBeatSpinBox {
   font-size: 10px;
   margin: 4px;
 }
+
+/* Each active deck owns one compact loop card in the lateral panel. */
+#LoopDeckPanel {
+  border-bottom: 1px solid #454b52;
+  padding: 2px;
+}
+#LoopDeckTitle {
+  color: #00e5ed;
+  background-color: #30343a;
+  font-weight: bold;
+  font-size: 11px;
+  qproperty-alignment: 'AlignHCenter | AlignVCenter';
+}
+#LoopButton {
+  background-color: #292d32;
+  color: #e9edf1;
+  border: 1px solid #414750;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+}
+#LoopButton[value="1"] {
+  background-color: #00e5ed;
+  color: #081316;
+}
+#LoopDeckPanel {
+  background-color: #303030;
+  border: 1px solid #555b62;
+  border-radius: 3px;
+  padding: 4px;
+}
+#LoopDeckTitle {
+  background-color: #292e36;
+  color: #f2f4f6;
+  border-bottom: 2px solid #ff541c;
+  font-size: 13px;
+}
+#LoopButton {
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+/* Keep each stacked waveform layer stretched to the full deck row. */
+#Waveform_Channel1,
+#Waveform_Channel2,
+#Waveform_Channel3,
+#Waveform_Channel4 {
+  qproperty-layoutAlignment: 0;
+  qproperty-stackingMode: 'StackAll';
+}
+
+#BeatFX_Panel {
+  background-color: #303030;
+  border: 1px solid #555b62;
+  border-radius: 3px;
+  padding: 4px;
+}
+#BeatFX_UnitLabel {
+  background-color: #292e36;
+  color: #f2f4f6;
+  border-bottom: 2px solid #ff541c;
+  font-size: 13px;
+  qproperty-alignment: 'AlignHCenter | AlignVCenter';
+}
+#BeatFX_ChannelSelectLabel {
+  color: #00e5ed;
+  font-size: 12px;
+}
+#BeatFX_ChannelButton {
+  background-color: #292d32;
+  color: #e9edf1;
+  border: 1px solid #414750;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+#BeatFX_ChannelButton[value="1"] {
+  background-color: #00e5ed;
+  color: #081316;
+  border: 1px solid #00e5ed;
+}
+#BeatFX_Container {
+  background-color: transparent;
+  border: 0;
+  min-width: 220px;
+  margin-left: 4px;
+  qproperty-layoutAlignment: 'AlignLeft | AlignTop';
+}
+
+#BeatFX_UnitTop WEffectSelector {
+  font-size: 13px;
+}
+
+/* Alinhamento dos valores de loop e jump. */
+#WaveformInfo WBeatSpinBox {
+  qproperty-buttonSymbols: NoButtons;
+  qproperty-alignment: 'AlignHCenter | AlignVCenter';
+  min-width: 0px;
+  padding: 0px;
+}
+#WaveformInfo_Loopsize_Container #WaveformInfo_RowLabel {
+  min-width: 34px;
+  max-width: 34px;
+  font-size: 12px;
+  padding: 0px;
+}
+#BeatFX_Panel {
+  qproperty-layoutAlignment: 'AlignTop';
+}
+#BeatFX_Container {
+  qproperty-layoutAlignment: 'AlignTop';
+}
+
+#LoopButtonGrid {
+  qproperty-layoutAlignment: 'AlignCenter';
+}
+
+#WaveformInfo_IconGrid {
+  qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+}
+#WaveformInfo_LabelCell {
+  min-width: 42px;
+  max-width: 42px;
+  padding: 0px;
+}
+#WaveformInfo_Key_Container #WaveformInfo_RowLabel {
+  min-width: 42px;
+  max-width: 42px;
+  padding: 0px;
+  font-size: 12px;
+}
+
+#WaveformInfo_ValueCell {
+  qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+}
+
+#WaveformInfo_Top {
+  qproperty-layoutAlignment: 'AlignTop';
+}
+#WaveformInfo_IconGrid {
+  qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+}
+
+#WaveformInfo {
+  background-color: #303030;
+  border: 1px solid #555b62;
+  border-radius: 3px;
+}
+#WaveformInfo_Header {
+  background-color: #292e36;
+  border-bottom: 2px solid #ff541c;
+  padding: 2px 4px;
+  qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+}
+#WaveformInfo_Title {
+  color: #f2f4f6;
+  font-size: 13px;
+}
+#WaveformInfo_Key_Container,
+#WaveformInfo_Loopsize_Container {
+  background-color: transparent;
+  border: 0;
+  padding: 0px;
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+}
+#WaveformInfo_IconGrid #WaveformInfo_Sync_Container,
+#WaveformInfo_IconGrid #WaveformInfo_Keylock_Container,
+#WaveformInfo_IconGrid #WaveformInfo_Quantize_Container {
+  background-color: transparent;
+  border: 0;
+}
+#WaveformInfo_IconGrid WPushButton[value="1"],
+#WaveformInfo_IconGrid WPushButton[highlight="1"] {
+  border: 1px solid #00e5ed;
+}
+
+#WaveformInfo_LabelCell {
+  min-width: 44px;
+  max-width: 44px;
+  padding: 0px;
+}
+#WaveformInfo_Key_Container #WaveformInfo_RowLabel,
+#WaveformInfo_Loopsize_Container #WaveformInfo_RowLabel {
+  min-width: 34px;
+  max-width: 34px;
+}
+
+#WaveformInfo_IconGrid {
+  qproperty-layoutAlignment: 'AlignHCenter | AlignTop';
+}
+#WaveformInfo_Key_Container #WaveformInfo_RowLabel,
+#WaveformInfo_Loopsize_Container #WaveformInfo_RowLabel {
+  min-width: 34px;
+  max-width: 34px;
+  padding: 0px;
+}
+
+#WaveformInfo_Sync_Container,
+#WaveformInfo_Keylock_Container,
+#WaveformInfo_Quantize_Container {
+  qproperty-layoutAlignment: 'AlignHCenter | AlignVCenter';
+}
+#WaveformInfo_IconGrid {
+  qproperty-layoutAlignment: 'AlignTop';
+}
+
+#WaveformInfoCompact {
+  background-color: #303030;
+  border: 1px solid #555b62;
+  border-radius: 3px;
+  padding: 2px 4px;
+  qproperty-layoutAlignment: 'AlignLeft | AlignVCenter';
+}
+#WaveformInfoCompactHeader1,
+#WaveformInfoCompactHeader2,
+#WaveformInfoCompactHeader3,
+#WaveformInfoCompactHeader4 {
+  background-color: #292e36;
+  min-height: 26px;
+  padding: 2px 5px 1px 5px;
+  qproperty-layoutAlignment: 0;
+}
+#WaveformInfoCompactHeader1,
+#WaveformInfoCompactHeader2 {
+  border-bottom: 2px solid #00ff44;
+}
+#WaveformInfoCompactHeader3,
+#WaveformInfoCompactHeader4 {
+  border-bottom: 2px solid #ff0000;
+}
+#WaveformInfoCompactKeyLabel,
+#WaveformInfoCompactLoopLabel,
+#WaveformInfoCompactJumpLabel {
+  color: #a0aab5;
+  font-size: 9px;
+  font-weight: bold;
+  qproperty-alignment: 'AlignHCenter | AlignVCenter';
+}
+#WaveformInfoCompactKey {
+  color: #00ff44;
+  font-size: 12px;
+  font-weight: bold;
+}
+#WaveformInfoCompactLoop,
+#WaveformInfoCompactJump {
+  background-color: #25282d;
+  color: #ff8a38;
+  font-size: 11px;
+  font-weight: bold;
+  min-width: 22px;
+  max-width: 24px;
+  padding: 0px;
+  border: 1px solid #414750;
+}
+#WaveformInfoCompactKeyLabel,
+#WaveformInfoCompactLoopLabel,
+#WaveformInfoCompactJumpLabel {
+  font-size: 8px;
+}
+#WaveformInfoCompactKey {
+  font-size: 13px;
+}
+#WaveformInfoCompactLoop,
+#WaveformInfoCompactJump {
+  font-size: 11px;
+}
+
+#WaveformInfoCompactIcons {
+  qproperty-layoutAlignment: 0;
+}
+#WaveformInfoCompactSyncButton,
+#WaveformInfoCompactSyncLeaderButton,
+#WaveformInfoCompactSyncKeyButton,
+#WaveformInfoCompactMasterTempoButton,
+#WaveformInfoCompactQuantizeButton,
+#WaveformInfoCompactRepeatButton {
+  background-color: #292d32;
+  border: 1px solid #414750;
+  border-radius: 3px;
+  min-width: 38px;
+  max-width: 38px;
+  min-height: 30px;
+  max-height: 30px;
+  margin: 0px;
+  padding: 0px;
+  qproperty-iconSize: 20px 20px;
+}
+#WaveformInfoCompactSyncButton { image: url(skin:icons/sync_compact.svg); }
+#WaveformInfoCompactSyncLeaderButton { image: url(skin:icons/sync_leader_compact.svg); }
+#WaveformInfoCompactMasterTempoButton { image: url(skin:icons/bpm_locked_compact.svg); }
+#WaveformInfoCompactSyncKeyButton { image: url(skin:icons/keylock_compact.svg); }
+#WaveformInfoCompactQuantizeButton { image: url(skin:icons/quantize_compact.svg); }
+#WaveformInfoCompactRepeatButton { image: url(skin:icons/repeat.svg); }
+#WaveformInfoCompactSyncButton[value="1"],
+#WaveformInfoCompactSyncLeaderButton[value="1"],
+#WaveformInfoCompactSyncKeyButton[value="1"],
+#WaveformInfoCompactMasterTempoButton[value="1"],
+#WaveformInfoCompactQuantizeButton[value="1"],
+#WaveformInfoCompactRepeatButton[value="1"],
+#WaveformInfoCompactSyncButton[highlight="1"],
+#WaveformInfoCompactSyncLeaderButton[highlight="1"],
+#WaveformInfoCompactSyncKeyButton[highlight="1"],
+#WaveformInfoCompactMasterTempoButton[highlight="1"],
+#WaveformInfoCompactQuantizeButton[highlight="1"],
+#WaveformInfoCompactRepeatButton[highlight="1"] {
+  background-color: #111111;
+  border: 1px solid #00e5ed;
+}
+
+#WaveformInfoCompactIconRow {
+  qproperty-layoutAlignment: 0;
+}
+
+#WaveformInfo_IconRow { qproperty-layoutAlignment: 0; }
+
+#WaveformInfo_IconGrid { qproperty-layoutAlignment: 'AlignBottom'; }
+
+#WaveformInfo_IconGrid { padding-bottom: 10px; }
+
+#LoopManualButton {
+  background-color: #292d32;
+  color: #e9edf1;
+  border: 1px solid #414750;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
+#LoopManualButton[value="1"] {
+  background-color: #f0f0f0;
+  color: #17191d;
+}
+
+#LoopExtraButton { background-color: #292d32; color: #e9edf1; border: 1px solid #414750; border-radius: 4px; font-size: 14px; font-weight: bold; padding: 0px; }
+#LoopExtraButton:pressed { background-color: #00e5ed; color: #081316; border: 1px solid #00ffff; }
+
+/* Informações dos decks na visão de dois decks. */
+#WaveformInfoFull #WaveformInfo_Key_Container,
+#WaveformInfoFull #WaveformInfo_Loopsize_Container {
+  background-color: #343a43;
+  border-bottom: 1px solid #222830;
+  padding: 1px 4px;
+}
+#WaveformInfoFull #WaveformInfo_RowLabel {
+  color: #b7c1cc;
+  font-size: 10px;
+  font-weight: bold;
+}
+#WaveformInfoFull #WaveformInfo_Key {
+  color: #f4f6f8;
+  font-size: 16px;
+  font-weight: bold;
+}
+#WaveformInfoFull #WaveformInfo_BeatloopSizeSpinBox,
+#WaveformInfoFull #WaveformInfo_BeatjumpSizeSpinBox {
+  color: #f4f6f8;
+  background-color: transparent;
+  border: 0;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+#WaveformInfoFull #WaveformInfo_Jumpsize_Container { background-color: #343a43; border-bottom: 1px solid #222830; padding: 1px 4px; qproperty-layoutAlignment: 'AlignLeft | AlignVCenter'; }
+
+/* Largura e alinhamento das informações por modo. */
+#WaveformInfo[highlight="0"] { min-width: 140px; max-width: 140px; }
+#WaveformInfo[highlight="1"] { min-width: 180px; max-width: 180px; }
+#WaveformInfoFull #WaveformInfo_ValueRow { qproperty-layoutAlignment: 'AlignLeft | AlignVCenter'; }
+#WaveformInfoFull #WaveformInfo_RowLabel { min-width: 38px; max-width: 38px; padding: 0px; qproperty-alignment: 'AlignLeft | AlignVCenter'; }
+#WaveformInfoFull #WaveformInfo_IconGrid { qproperty-layoutSpacing: 8; }
+
+/* Sampler: quatro decks por página, com controles para toque. */
+#SamplerScreen { background-color: #0f1116; }
+#SamplerPageBar { background-color: #171b20; qproperty-layoutSpacing: 4; qproperty-layoutContentsMargins: rect(4 4 4 4); }
+#SamplerPageButton, #SamplerBankButton, #SamplerOptionsButton, #SamplerPadInfo, #SamplerExpandInfo {
+  background-color: #242a31; color: #e5ebef; border: 1px solid #49515a;
+  border-radius: 7px; font-size: 12px; font-weight: bold;
+}
+#SamplerOptionsButton[value="1"] {
+  background-color: #12393b; border: 2px solid #00e5ed; color: #00ffff;
+}
+#SamplerPage { qproperty-layoutSpacing: 4; qproperty-layoutContentsMargins: rect(4 4 4 4); }
+#SamplerCard {
+  background-color: #22272d; border: 1px solid #555e67; border-radius: 9px;
+  qproperty-layoutSpacing: 12; qproperty-layoutContentsMargins: rect(4 4 4 4);
+}
+#SamplerCardHeader { background-color: #2c333b; border-bottom: 2px solid #ff541c; }
+#SamplerCardNumber { color: #00e5ed; font-size: 12px; font-weight: bold; padding-left: 5px; }
+#SamplerCardTitle { color: #f3f5f7; font-size: 13px; padding-left: 4px; }
+#SamplerAction, #SamplerToggle, #SamplerRepeat, #SamplerPlay, #SamplerPadMode {
+  background-color: #303840; color: #eef2f4; border: 1px solid #59636d;
+  border-radius: 7px; font-size: 12px; font-weight: bold;
+}
+#SamplerAction:pressed, #SamplerPlay:pressed { background-color: #00d5dc; color: #102022; }
+#SamplerToggle[value="1"], #SamplerRepeat[value="1"], #SamplerPlay[value="1"] { background-color: #005b5e; border: 1px solid #00ffff; color: #ffffff; }
+#SamplerSmallLabel { color: #a9b5c1; font-size: 10px; font-weight: bold; qproperty-alignment: 'AlignHCenter | AlignVCenter'; }
+#SamplerBpm { color: #f3f5f7; font-size: 16px; font-weight: bold; }
+
+/* Sampler: pads sempre disponíveis e detalhes do sampler selecionado. */
+#SamplerWorkspace { qproperty-layoutSpacing: 4; qproperty-layoutContentsMargins: rect(4 4 4 4); }
+#SamplerPadGrid, #SamplerPadRow { qproperty-layoutSpacing: 7; }
+#SamplerPad0, #SamplerPad1, #SamplerPad2, #SamplerPad3, #SamplerPad4, #SamplerPad5, #SamplerPad6, #SamplerPad7, #SamplerPad8, #SamplerPad9, #SamplerPad10, #SamplerPad11 { border: 2px solid; border-radius: 11px; qproperty-layoutSpacing: 0; qproperty-layoutContentsMargins: rect(3 3 3 3); }
+#SamplerPad0 { background-color: #006b70; border-color: #00b9c0; }
+#SamplerPad1 { background-color: #9c4616; border-color: #ff8b36; }
+#SamplerPad2 { background-color: #683ba0; border-color: #bb79ff; }
+#SamplerPad3 { background-color: #176b3b; border-color: #47e881; }
+#SamplerPadPlay { background-color: transparent; color: #edf5f6; border: 0; border-radius: 8px; font-size: 48px; font-weight: bold; }
+#SamplerPad0[highlight="1"], #SamplerPad1[highlight="1"], #SamplerPad2[highlight="1"], #SamplerPad3[highlight="1"], #SamplerPad4[highlight="1"], #SamplerPad5[highlight="1"], #SamplerPad6[highlight="1"], #SamplerPad7[highlight="1"], #SamplerPad8[highlight="1"], #SamplerPad9[highlight="1"], #SamplerPad10[highlight="1"], #SamplerPad11[highlight="1"] { border: 4px solid #ffffff; }
+#SamplerPadInfo[value="1"] { background-color: #104d50; border: 1px solid #00ffff; color: #ffffff; }
+#SamplerScreenTitle { color: #00e5ed; font-size: 14px; font-weight: bold; padding-left: 4px; }
+
+#SamplerPadColor { background-color: #323d46; color: #e9f0f1; border: 1px solid #58656f; border-radius: 6px; font-size: 9px; font-weight: bold; }
+#SamplerPadColor[value="1"] { color: #ffab69; border-color: #ff8b36; }
+#SamplerPadColor[value="2"] { color: #d6acff; border-color: #bb79ff; }
+#SamplerPadColor[value="3"] { color: #8af2ad; border-color: #47e881; }
+
+#SamplerHotcueRow, #SamplerControlsRow { qproperty-layoutSpacing: 14; }
+#SamplerHotcue1, #SamplerHotcue2, #SamplerHotcue3, #SamplerHotcue4, #SamplerHotcue5, #SamplerHotcue6, #SamplerHotcue7, #SamplerHotcue8 { background-color: #303840; color: #eef2f4; border: 1px solid #59636d; border-radius: 6px; font-size: 13px; font-weight: bold; }
+
+#SamplerHotcue1:pressed, #SamplerHotcue2:pressed, #SamplerHotcue3:pressed, #SamplerHotcue4:pressed, #SamplerHotcue5:pressed, #SamplerHotcue6:pressed, #SamplerHotcue7:pressed, #SamplerHotcue8:pressed { background-color: #00d5dc; color: #102022; }
+
+
+#SamplerDetails { min-width: 280px; max-width: 280px; }
+#SamplerDetails[highlight="1"] { min-width: 420px; max-width: 16777215px; }
+#SamplerExpandInfo[value="1"] { background-color: #12393b; border: 2px solid #00e5ed; color: #00ffff; }
+#SamplerDetails[highlight="1"] #SamplerHotcue1, #SamplerDetails[highlight="1"] #SamplerHotcue2, #SamplerDetails[highlight="1"] #SamplerHotcue3, #SamplerDetails[highlight="1"] #SamplerHotcue4, #SamplerDetails[highlight="1"] #SamplerHotcue5, #SamplerDetails[highlight="1"] #SamplerHotcue6, #SamplerDetails[highlight="1"] #SamplerHotcue7, #SamplerDetails[highlight="1"] #SamplerHotcue8, #SamplerDetails[highlight="1"] #SamplerAction, #SamplerDetails[highlight="1"] #SamplerToggle, #SamplerDetails[highlight="1"] #SamplerPlay, #SamplerDetails[highlight="1"] #SamplerPadMode { font-size: 15px; }
+
+#SamplerPageSelectRow { qproperty-layoutSpacing: 10; }
+#SamplerPageSelect1, #SamplerPageSelect2, #SamplerPageSelect3, #SamplerPageSelect4 { color: #ffffff; border: 2px solid transparent; border-radius: 7px; font-size: 16px; font-weight: bold; }
+#SamplerPageSelect1 { background-color: #006b70; }
+#SamplerPageSelect2 { background-color: #a34818; }
+#SamplerPageSelect3 { background-color: #68409b; }
+#SamplerPageSelect4 { background-color: #176b3b; }
+#SamplerPageSelect1[value="1"], #SamplerPageSelect2[value="1"], #SamplerPageSelect3[value="1"], #SamplerPageSelect4[value="1"] { border: 3px solid #ffffff; }
+
+#SamplerPageButton[value="0"] { background-color: #006b70; border-color: #00b9c0; color: #ffffff; }
+#SamplerPageButton[value="1"] { background-color: #a34818; border-color: #ff8b36; color: #ffffff; }
+#SamplerPageButton[value="2"] { background-color: #68409b; border-color: #bb79ff; color: #ffffff; }
+#SamplerPageButton[value="3"] { background-color: #176b3b; border-color: #47e881; color: #ffffff; }
+
+#SamplerPageTitle { color: #a9b5c1; font-size: 12px; font-weight: bold; padding-left: 4px; }
+#SamplerLoadRow { qproperty-layoutSpacing: 14; }
+#SamplerLoadRow #SamplerAction { font-size: 11px; padding-left: 4px; padding-right: 4px; }
+#SamplerDetails[highlight="1"] #SamplerLoadRow #SamplerAction { font-size: 15px; }
+
+#SamplerHotcue1[value="1"], #SamplerHotcue1[value="2"] { background-color: #111111; color: #00FFFF; border: 1px solid #4a4a4a; border-top: 3px solid #00FFFF; }
+#SamplerHotcue2[value="1"], #SamplerHotcue2[value="2"] { background-color: #111111; color: #00FF44; border: 1px solid #4a4a4a; border-top: 3px solid #00FF44; }
+#SamplerHotcue3[value="1"], #SamplerHotcue3[value="2"] { background-color: #111111; color: #FF5500; border: 1px solid #4a4a4a; border-top: 3px solid #FF5500; }
+#SamplerHotcue4[value="1"], #SamplerHotcue4[value="2"] { background-color: #111111; color: #FFFF00; border: 1px solid #4a4a4a; border-top: 3px solid #FFFF00; }
+#SamplerHotcue5[value="1"], #SamplerHotcue5[value="2"] { background-color: #111111; color: #9d4cfd; border: 1px solid #4a4a4a; border-top: 3px solid #9d4cfd; }
+
+#SamplerHotcue6[value="1"], #SamplerHotcue6[value="2"], #SamplerHotcue7[value="1"], #SamplerHotcue7[value="2"], #SamplerHotcue8[value="1"], #SamplerHotcue8[value="2"] { background-color: #005b5e; color: #ffffff; border: 1px solid #00ffff; }
+
+#TopStatusBar { background-color: #111820; border-bottom: 1px solid #303943; qproperty-layoutSpacing: 5; qproperty-layoutContentsMargins: rect(6 0 6 0); }
+#TopStatusBrand { color: #edf4fa; font-size: 16px; font-weight: bold; }
+#TopStatusClock { color: #edf4fa; font-size: 13px; font-weight: bold; qproperty-alignment: 'AlignCenter'; }
+#TopStatusMaster { color: #a9b5c1; font-size: 10px; font-weight: bold; }
+
+#SamplerHotcueFrame { background-color: transparent; border: 2px solid transparent; border-radius: 8px; qproperty-layoutContentsMargins: rect(2 2 2 2); }
+#SamplerHotcueFrame[highlight="1"] { border: 2px solid #ffffff; }
+
+#SamplerMainCue { border: 1px solid #59636d; border-radius: 7px; font-size: 12px; font-weight: bold; }
+#SamplerMainCue { background-color: #303840; color: #eef2f4; }
+#SamplerMainCue[value="1"] { background-color: #ffffff; color: #303840; border-color: #ffffff; }
+
+#TopStatusVuStereo { qproperty-layoutSpacing: 2; qproperty-layoutContentsMargins: rect(0 0 0 0); }
+
+#SamplerRepeat { font-size: 12px; }
+#SamplerDetails[highlight="1"] #SamplerRepeat { font-size: 15px; }
+
+#SamplerPagesSection { qproperty-layoutSpacing: 4; qproperty-layoutContentsMargins: rect(0 0 0 0); }
+
+#SamplerPad4 { background-color: #a12e43; border-color: #ff6c86; }
+#SamplerPadColor[value="4"] { color: #ff6c86; border-color: #ff6c86; }
+#SamplerPad5 { background-color: #2855a0; border-color: #72a6ff; }
+#SamplerPadColor[value="5"] { color: #72a6ff; border-color: #72a6ff; }
+#SamplerPad6 { background-color: #9b7620; border-color: #f4cf58; }
+#SamplerPadColor[value="6"] { color: #f4cf58; border-color: #f4cf58; }
+#SamplerPad7 { background-color: #a63276; border-color: #fa80c2; }
+#SamplerPadColor[value="7"] { color: #fa80c2; border-color: #fa80c2; }
+#SamplerPad8 { background-color: #437c25; border-color: #9ee75f; }
+#SamplerPadColor[value="8"] { color: #9ee75f; border-color: #9ee75f; }
+#SamplerPad9 { background-color: #7b4930; border-color: #dba17c; }
+#SamplerPadColor[value="9"] { color: #dba17c; border-color: #dba17c; }
+#SamplerPad10 { background-color: #3f7485; border-color: #89d5ee; }
+#SamplerPadColor[value="10"] { color: #89d5ee; border-color: #89d5ee; }
+#SamplerPad11 { background-color: #555c71; border-color: #aebbd8; }
+#SamplerPadColor[value="11"] { color: #aebbd8; border-color: #aebbd8; }

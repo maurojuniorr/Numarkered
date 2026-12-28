@@ -1,0 +1,8 @@
+<Template>
+  <PushButton>
+    <ObjectName>SamplerAction</ObjectName>
+    <SizePolicy>me,me</SizePolicy><MinimumSize>36,30</MinimumSize>
+    <NumberStates>1</NumberStates><State><Number>0</Number><Text><Variable name="text"/></Text></State>
+    <Connection><ConfigKey>[Sampler<Variable name="sampler"/>],<Variable name="control"/></ConfigKey><ButtonState>LeftButton</ButtonState><EmitOnPressAndRelease>true</EmitOnPressAndRelease></Connection>
+  </PushButton>
+</Template>

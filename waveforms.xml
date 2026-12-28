@@ -2,41 +2,208 @@
   <WidgetGroup>
     <ObjectName>Waveforms</ObjectName>
     <Layout>vertical</Layout>
-    <Size>0me,0me</Size>
+    <SizePolicy>me,me</SizePolicy>
     <Children>
-
-      <WidgetStack currentpage="[Skin],layer_left">
-        <Children>
-          <Template src="skin:waveform.xml">
-            <SetVariable name="channel">1</SetVariable>
-          </Template>
-          <Template src="skin:waveform.xml">
-            <SetVariable name="channel">3</SetVariable>
-          </Template>
-        </Children>
-      </WidgetStack>
-
       <WidgetGroup>
-        <ObjectName>Waveforms_DeckGap</ObjectName>
-        <Size>0me,4p</Size>
-      </WidgetGroup>
-
-      <WidgetStack currentpage="[Skin],layer_right">
+        <ObjectName>Waveforms_TwoDeckMode</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Connection>
+          <ConfigKey>[Skin],show_4decks</ConfigKey>
+          <Transform>
+            <Not />
+          </Transform>
+          <BindProperty>visible</BindProperty>
+        </Connection>
         <Children>
-          <Template src="skin:waveform.xml">
-            <SetVariable name="channel">2</SetVariable>
-          </Template>
-          <Template src="skin:waveform.xml">
-            <SetVariable name="channel">4</SetVariable>
-          </Template>
+          <WidgetGroup>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <WidgetGroup>
+                <Layout>stacked</Layout>
+                <SizePolicy>me,me</SizePolicy>
+                <Children>
+                  <WidgetGroup>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <WidgetGroup>
+                        <Size>0me,0me</Size>
+                      </WidgetGroup>
+                      <Template src="skin:fx_slot.xml">
+                        <SetVariable name="unit">1</SetVariable>
+                        <SetVariable name="visible_state">1</SetVariable>
+                      </Template>
+                      <Template src="skin:fx_slot.xml">
+                        <SetVariable name="unit">1</SetVariable>
+                        <SetVariable name="visible_state">2</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetGroup>
+                  <WidgetStack currentpage="[Skin],layer_left">
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <Template src="skin:waveform.xml">
+                        <SetVariable name="channel">1</SetVariable>
+                      </Template>
+                      <Template src="skin:waveform.xml">
+                        <SetVariable name="channel">3</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetStack>
+                </Children>
+              </WidgetGroup>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>Waveforms_DeckGap</ObjectName>
+            <Size>0me,4p</Size>
+          </WidgetGroup>
+          <WidgetGroup>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <WidgetGroup>
+                <Layout>stacked</Layout>
+                <SizePolicy>me,me</SizePolicy>
+                <Children>
+                  <WidgetGroup>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <WidgetGroup>
+                        <Size>0me,0me</Size>
+                      </WidgetGroup>
+                      <Template src="skin:fx_slot.xml">
+                        <SetVariable name="unit">2</SetVariable>
+                        <SetVariable name="visible_state">1</SetVariable>
+                      </Template>
+                      <Template src="skin:fx_slot.xml">
+                        <SetVariable name="unit">2</SetVariable>
+                        <SetVariable name="visible_state">3</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetGroup>
+                  <WidgetStack currentpage="[Skin],layer_right">
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <Template src="skin:waveform.xml">
+                        <SetVariable name="channel">2</SetVariable>
+                      </Template>
+                      <Template src="skin:waveform.xml">
+                        <SetVariable name="channel">4</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetStack>
+                </Children>
+              </WidgetGroup>
+            </Children>
+          </WidgetGroup>
         </Children>
-      </WidgetStack>
-
-      <WidgetGroup>
-        <ObjectName>Waveforms_BottomGap</ObjectName>
-        <Size>0me,1p</Size>
       </WidgetGroup>
-      
+      <WidgetGroup>
+        <ObjectName>Waveforms_FourDeckMode</ObjectName>
+        <Layout>vertical</Layout>
+        <SizePolicy>me,me</SizePolicy>
+        <Connection>
+          <ConfigKey>[Skin],show_4decks</ConfigKey>
+          <BindProperty>visible</BindProperty>
+        </Connection>
+        <Children>
+          <WidgetGroup>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <WidgetGroup>
+                <Layout>stacked</Layout>
+                <SizePolicy>me,me</SizePolicy>
+                <Children>
+                  <WidgetGroup>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <WidgetGroup>
+                        <Size>0me,0me</Size>
+                      </WidgetGroup>
+                      <Template src="skin:fx_slot.xml">
+                        <SetVariable name="unit">1</SetVariable>
+                        <SetVariable name="visible_state">1</SetVariable>
+                      </Template>
+                      <Template src="skin:fx_slot.xml">
+                        <SetVariable name="unit">1</SetVariable>
+                        <SetVariable name="visible_state">2</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetGroup>
+                  <WidgetGroup>
+                    <Layout>vertical</Layout>
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <Template src="skin:waveform.xml">
+                        <SetVariable name="channel">1</SetVariable>
+                      </Template>
+                      <WidgetGroup>
+                        <Size>0me,2p</Size>
+                      </WidgetGroup>
+                      <Template src="skin:waveform.xml">
+                        <SetVariable name="channel">2</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetGroup>
+                </Children>
+              </WidgetGroup>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <Size>0me,2p</Size>
+          </WidgetGroup>
+          <WidgetGroup>
+            <Layout>horizontal</Layout>
+            <SizePolicy>me,me</SizePolicy>
+            <Children>
+              <WidgetGroup>
+                <Layout>stacked</Layout>
+                <SizePolicy>me,me</SizePolicy>
+                <Children>
+                  <WidgetGroup>
+                    <Layout>horizontal</Layout>
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <WidgetGroup>
+                        <Size>0me,0me</Size>
+                      </WidgetGroup>
+                      <Template src="skin:fx_slot.xml">
+                        <SetVariable name="unit">2</SetVariable>
+                        <SetVariable name="visible_state">1</SetVariable>
+                      </Template>
+                      <Template src="skin:fx_slot.xml">
+                        <SetVariable name="unit">2</SetVariable>
+                        <SetVariable name="visible_state">3</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetGroup>
+                  <WidgetGroup>
+                    <Layout>vertical</Layout>
+                    <SizePolicy>me,me</SizePolicy>
+                    <Children>
+                      <Template src="skin:waveform.xml">
+                        <SetVariable name="channel">3</SetVariable>
+                      </Template>
+                      <WidgetGroup>
+                        <Size>0me,2p</Size>
+                      </WidgetGroup>
+                      <Template src="skin:waveform.xml">
+                        <SetVariable name="channel">4</SetVariable>
+                      </Template>
+                    </Children>
+                  </WidgetGroup>
+                </Children>
+              </WidgetGroup>
+            </Children>
+          </WidgetGroup>
+        </Children>
+      </WidgetGroup>
     </Children>
   </WidgetGroup>
 </Template>

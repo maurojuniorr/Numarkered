@@ -1,288 +1,704 @@
 <Template>
   <SetVariable name="BgColor">#0F1116</SetVariable>
-  <SetVariable name="SignalHighColor">#00FFFF</SetVariable> 
-  <SetVariable name="SignalMidColor">#00FF44</SetVariable>  
-  <SetVariable name="SignalLowColor">#FF0044</SetVariable>  
+  <SetVariable name="SignalHighColor">#00FFFF</SetVariable>
+  <SetVariable name="SignalMidColor">#00FF44</SetVariable>
+  <SetVariable name="SignalLowColor">#FF0044</SetVariable>
   <SetVariable name="SignalColor">#2A2D35</SetVariable>
   <SetVariable name="SignalRGBHighColor">blue</SetVariable>
   <SetVariable name="SignalRGBMidColor">green</SetVariable>
   <SetVariable name="SignalRGBLowColor">red</SetVariable>
-  <!-- <SetVariable name="SignalColor">#32323c</SetVariable> -->
   <SetVariable name="BeatColor">#3a3a3a3a</SetVariable>
   <SetVariable name="PlayPosColor">#ffffffff</SetVariable>
   <SetVariable name="EndOfTrackColor">#EA0000</SetVariable>
   <WidgetGroup>
-    <ObjectName>Waveform_Channel<Variable name="channel"/></ObjectName>
-    <Layout>horizontal</Layout>
-    <Size>0me,47me</Size>
-    <Children>
-      <WidgetGroup>
-        <ObjectName>WaveformInfo</ObjectName>
-        <Layout>vertical</Layout>
-        <Size>140f,0me</Size>
-        <MinimumSize>140,-1</MinimumSize>
-        <SizePolicy>f,min</SizePolicy>
-        <Align>top</Align>
-        <Children>
-          
-          <WidgetGroup>
-            <ObjectName>WaveformInfo_Header</ObjectName>
-            <Layout>horizontal</Layout>
-            <Size>0me,20max</Size>
-            <Children>
-              <Label>
-                <ObjectName>WaveformInfo_Title</ObjectName>
-                <Text>Deck <Variable name="channel"/></Text>
-              </Label>
-            </Children>
-            <Connection>
-              <ConfigKey>[Channel<Variable name="channel"/>],play</ConfigKey>
-              <BindProperty>highlight</BindProperty>
-            </Connection>
-          </WidgetGroup>
+  <ObjectName>Waveform_Channel<Variable name="channel" />
+  </ObjectName>
+  <Layout>horizontal</Layout>
+  <Size>0me,47me</Size>
+  <Children>
+    <WidgetGroup>
+      <ObjectName>WaveformInfo</ObjectName>
+      <Layout>vertical</Layout>
+      <Size>180me,0me</Size>
+      <SizePolicy>p,me</SizePolicy>
+      <Connection><ConfigKey>[Skin],show_4decks</ConfigKey><BindProperty>highlight</BindProperty></Connection>
+      <Children>
+        <WidgetStack currentpage="[Skin],show_4decks">
+          <SizePolicy>me,me</SizePolicy>
+          <Children>
+            <WidgetGroup>
+              <ObjectName>WaveformInfoFull</ObjectName>
+              <Layout>vertical</Layout>
+              <SizePolicy>me,me</SizePolicy>
+              <Children>
+                <WidgetGroup>
+  <ObjectName>WaveformInfo_Top</ObjectName>
+  <Layout>vertical</Layout>
+  <SizePolicy>me,me</SizePolicy>
+  <Children>
+    <WidgetGroup>
+      <ObjectName>WaveformInfo_Header</ObjectName>
+      <Layout>horizontal</Layout>
+      <Size>0me,30f</Size>
+      <Children>
+        <Label>
+          <ObjectName>WaveformInfo_Title</ObjectName>
+          <Text>Deck <Variable name="channel" />
+          </Text>
+        </Label>
+      </Children>
+      <Connection>
+        <ConfigKey>[Channel<Variable name="channel" />],play</ConfigKey>
+        <BindProperty>highlight</BindProperty>
+      </Connection>
+    </WidgetGroup>
+    <WidgetGroup>
+      <ObjectName>WaveformInfo_Key_Container</ObjectName>
+      <Layout>horizontal</Layout>
+      <Size>0me,32f</Size>
+      <Children>
+        <WidgetGroup>
+          <Size>8f,0me</Size>
+          <SizePolicy>f,f</SizePolicy>
+        </WidgetGroup>
+        <Label>
+          <ObjectName>WaveformInfo_RowLabel</ObjectName>
+          <Text>KEY</Text>
+          <Size>38f,30f</Size>
+          <SizePolicy>f,f</SizePolicy>
+        </Label>
+        <Key>
+          <ObjectName>WaveformInfo_Key</ObjectName>
+          <TooltipId>visual_key</TooltipId>
+          <Connection>
+            <ConfigKey>[Channel<Variable name="channel" />],visual_key</ConfigKey>
+          </Connection>
+          <Size>48f,30f</Size>
+          <SizePolicy>f,f</SizePolicy>
+        </Key>
+      </Children>
+      <SizePolicy>me,f</SizePolicy>
+    </WidgetGroup>
+    <WidgetGroup>
+      <ObjectName>WaveformInfo_Loopsize_Container</ObjectName>
+      <Layout>horizontal</Layout>
+      <Size>0me,32f</Size>
+      <SizePolicy>me,f</SizePolicy>
+      <Children>
+        <WidgetGroup>
+          <Size>8f,0me</Size>
+          <SizePolicy>f,f</SizePolicy>
+        </WidgetGroup>
+        <WidgetGroup>
+          <ObjectName>WaveformInfo_ValueRow</ObjectName>
+          <Layout>horizontal</Layout>
+          <Size>0me,32f</Size>
+          <SizePolicy>me,f</SizePolicy>
+          <Children>
+            <Label>
+              <ObjectName>WaveformInfo_RowLabel</ObjectName>
+              <Text>LOOP</Text>
+              <Size>38f,0me</Size>
+            </Label>
+            <BeatSpinBox>
+              <ObjectName>WaveformInfo_BeatloopSizeSpinBox</ObjectName>
+              <TooltipId>beatloop_size</TooltipId>
+              <Value>[Channel<Variable name="channel" />],beatloop_size</Value>
+              <Size>36f,30f</Size>
+              <SizePolicy>f,f</SizePolicy>
+            </BeatSpinBox>
+          </Children>
+        </WidgetGroup>
+      </Children>
+    </WidgetGroup>
+    <WidgetGroup>
+      <ObjectName>WaveformInfo_Jumpsize_Container</ObjectName>
+      <Layout>horizontal</Layout>
+      <Size>0me,32f</Size>
+      <SizePolicy>me,f</SizePolicy>
+      <Children>
+        <WidgetGroup>
+          <Size>8f,0me</Size>
+          <SizePolicy>f,f</SizePolicy>
+        </WidgetGroup>
+        <WidgetGroup>
+          <ObjectName>WaveformInfo_ValueRow</ObjectName>
+          <Layout>horizontal</Layout>
+          <Size>0me,32f</Size>
+          <SizePolicy>me,f</SizePolicy>
+          <Children>
+            <Label>
+              <ObjectName>WaveformInfo_RowLabel</ObjectName>
+              <Text>JUMP</Text>
+              <Size>38f,0me</Size>
+            </Label>
+            <BeatSpinBox>
+              <ObjectName>WaveformInfo_BeatjumpSizeSpinBox</ObjectName>
+              <TooltipId>beatjump_size</TooltipId>
+              <Value>[Channel<Variable name="channel" />],beatjump_size</Value>
+              <Size>36f,30f</Size>
+              <SizePolicy>f,f</SizePolicy>
+            </BeatSpinBox>
+          </Children>
+        </WidgetGroup>
+      </Children>
+    </WidgetGroup>
+  </Children>
+</WidgetGroup>
 
-          <WidgetGroup>
-            <ObjectName>WaveformInfo_Data_Container</ObjectName>
-            <Layout>vertical</Layout>
-            <Size>0me,0me</Size>
-            <Children>
-              
-              <WidgetGroup>
-                <ObjectName>WaveformInfo_Key_Container</ObjectName>
-                <Layout>horizontal</Layout>
-                <Size>0me,0me</Size>
-                <Children>
-                  <WidgetGroup>
-                    <ObjectName>WaveformInfo_LabelCell</ObjectName>
-                    <Layout>horizontal</Layout>
-                    <Children>
-                      <Label>
-                        <ObjectName>WaveformInfo_RowLabel</ObjectName>
-                        <Text>KEY</Text>
-                      </Label>
-                    </Children>
-                  </WidgetGroup>
-                  <WidgetGroup>
-                    <ObjectName>WaveformInfo_ValueCell</ObjectName>
-                    <Layout>horizontal</Layout>
-                    <Children>
-                      <Key>
-                        <ObjectName>WaveformInfo_Key</ObjectName>
-                        <TooltipId>visual_key</TooltipId>
-                        <Connection>
-                          <ConfigKey>[Channel<Variable name="channel"/>],visual_key</ConfigKey>
-                        </Connection>
-                      </Key>
-                    </Children>
-                  </WidgetGroup>
-                </Children>
-              </WidgetGroup>
+                <WidgetGroup>
+                  <Size>0me,8f</Size>
+                  <SizePolicy>f,f</SizePolicy>
+                </WidgetGroup>
+                <WidgetGroup>
+  <ObjectName>WaveformInfo_IconGrid</ObjectName>
+  <Layout>vertical</Layout>
+  <SizePolicy>me,me</SizePolicy>
+  <Children>
+    <WidgetGroup>
+      <ObjectName>WaveformInfo_IconRow</ObjectName>
+      <Layout>horizontal</Layout>
+      <Size>0me,34f</Size>
+      <SizePolicy>me,f</SizePolicy>
+      <Children>
+        <WidgetGroup>
+          <Size>0me,0me</Size>
+          <SizePolicy>me,me</SizePolicy>
+        </WidgetGroup>
+        <Template src="skin:templates/toggle_button.xml">
+          <SetVariable name="TooltipId">sync_enabled</SetVariable>
+          <SetVariable name="ObjectName">WaveformInfo_SyncButton</SetVariable>
+          <SetVariable name="Size">0me,0me</SetVariable>
+          <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel" />],sync_enabled</SetVariable>
+        </Template>
+        <WidgetGroup>
+          <Size>8f,0me</Size>
+          <SizePolicy>f,me</SizePolicy>
+        </WidgetGroup>
+        <PushButton>
+          <TooltipId>sync_leader</TooltipId>
+          <ObjectName>WaveformInfo_SyncLeaderButton</ObjectName>
+          <Size>0me,0me</Size>
+          <SizePolicy>me,me</SizePolicy>
+          <NumberStates>2</NumberStates>
+          <State>
+            <Number>0</Number>
+          </State>
+          <State>
+            <Number>1</Number>
+          </State>
+          <Connection>
+            <ConfigKey>[Channel<Variable name="channel" />],sync_leader</ConfigKey>
+            <ButtonState>LeftButton</ButtonState>
+          </Connection>
+          <Connection>
+            <ConfigKey>[Channel<Variable name="channel" />],sync_leader</ConfigKey>
+            <BindProperty>highlight</BindProperty>
+          </Connection>
+        </PushButton>
+        <WidgetGroup>
+          <Size>0me,0me</Size>
+          <SizePolicy>me,me</SizePolicy>
+        </WidgetGroup>
+      </Children>
+    </WidgetGroup>
+    <WidgetGroup>
+      <ObjectName>WaveformInfo_IconRow</ObjectName>
+      <Layout>horizontal</Layout>
+      <Size>0me,34f</Size>
+      <SizePolicy>me,f</SizePolicy>
+      <Children>
+        <WidgetGroup>
+          <Size>0me,0me</Size>
+          <SizePolicy>me,me</SizePolicy>
+        </WidgetGroup>
+        <Template src="skin:templates/toggle_button.xml">
+          <SetVariable name="TooltipId">keylock</SetVariable>
+          <SetVariable name="ObjectName">WaveformInfo_SyncKeyButton</SetVariable>
+          <SetVariable name="Size">0me,0me</SetVariable>
+          <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel" />],sync_key</SetVariable>
+        </Template>
+        <WidgetGroup>
+          <Size>8f,0me</Size>
+          <SizePolicy>f,me</SizePolicy>
+        </WidgetGroup>
+        <Template src="skin:templates/toggle_button.xml">
+          <SetVariable name="TooltipId">keylock</SetVariable>
+          <SetVariable name="ObjectName">WaveformInfo_MasterTempoButton</SetVariable>
+          <SetVariable name="Size">0me,0me</SetVariable>
+          <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel" />],keylock</SetVariable>
+        </Template>
+        <WidgetGroup>
+          <Size>0me,0me</Size>
+          <SizePolicy>me,me</SizePolicy>
+        </WidgetGroup>
+      </Children>
+    </WidgetGroup>
+    <WidgetGroup>
+      <ObjectName>WaveformInfo_IconRow</ObjectName>
+      <Layout>horizontal</Layout>
+      <Size>0me,34f</Size>
+      <SizePolicy>me,f</SizePolicy>
+      <Children>
+        <WidgetGroup>
+          <Size>0me,0me</Size>
+          <SizePolicy>me,me</SizePolicy>
+        </WidgetGroup>
+        <Template src="skin:templates/toggle_button.xml">
+          <SetVariable name="TooltipId">quantize</SetVariable>
+          <SetVariable name="ObjectName">WaveformInfo_QuantizeButton</SetVariable>
+          <SetVariable name="Size">0me,0me</SetVariable>
+          <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel" />],quantize</SetVariable>
+        </Template>
+        <WidgetGroup>
+          <Size>8f,0me</Size>
+          <SizePolicy>f,me</SizePolicy>
+        </WidgetGroup>
+        <Template src="skin:templates/toggle_button.xml">
+          <SetVariable name="TooltipId">repeat</SetVariable>
+          <SetVariable name="ObjectName">WaveformInfo_RepeatButton</SetVariable>
+          <SetVariable name="Size">0me,0me</SetVariable>
+          <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel" />],repeat</SetVariable>
+        </Template>
+        <WidgetGroup>
+          <Size>0me,0me</Size>
+          <SizePolicy>me,me</SizePolicy>
+        </WidgetGroup>
+      </Children>
+    </WidgetGroup>
+  </Children>
+  <Size>0me,0me</Size>
+</WidgetGroup>
 
-              <WidgetGroup>
-                <ObjectName>WaveformInfo_Loopsize_Container</ObjectName>
-                <Layout>horizontal</Layout>
-                <Size>140f,0me</Size>
-                <SizePolicy>f,min</SizePolicy>
-                <Children>
-                  <WidgetGroup>
-                    <Layout>horizontal</Layout>
-                    <SizePolicy>me,min</SizePolicy> <Children>
-                      <Label>
-                        <ObjectName>WaveformInfo_RowLabel</ObjectName>
-                        <Text>LOOP</Text>
-                        <Size>30f,0me</Size>
-                      </Label>
-                      <BeatSpinBox>
-                        <ObjectName>WaveformInfo_BeatloopSizeSpinBox</ObjectName>
-                        <TooltipId>beatloop_size</TooltipId>
-                        <Value>[Channel<Variable name="channel"/>],beatloop_size</Value>
-                        <SizePolicy>me,min</SizePolicy> </BeatSpinBox>
-                    </Children>
-                  </WidgetGroup>
-                  
-                  <WidgetGroup>
-                    <Layout>horizontal</Layout>
-                    <SizePolicy>me,min</SizePolicy>
-                    <Children>
-                      <Label>
-                        <ObjectName>WaveformInfo_RowLabel</ObjectName>
-                        <Text>JUMP</Text>
-                        <Size>30f,0me</Size>
-                      </Label>
-                      <BeatSpinBox>
-                        <ObjectName>WaveformInfo_BeatjumpSizeSpinBox</ObjectName>
-                        <TooltipId>beatjump_size</TooltipId>
-                        <Value>[Channel<Variable name="channel"/>],beatjump_size</Value>
-                        <SizePolicy>me,min</SizePolicy>
-                      </BeatSpinBox>
-                    </Children>
-                  </WidgetGroup>
-                </Children>
-              </WidgetGroup>
+              </Children>
+            </WidgetGroup>
+            <WidgetGroup>
+              <ObjectName>WaveformInfoCompact</ObjectName>
+              <Layout>vertical</Layout>
+              <Size>0me,0me</Size>
+              <SizePolicy>me,me</SizePolicy>
+              <Children>
+                <WidgetGroup>
+                  <Layout>vertical</Layout>
+                  <Size>0me,62f</Size>
+                  <SizePolicy>me,f</SizePolicy>
+                  <Children>
+                    <WidgetGroup>
+                      <ObjectName>WaveformInfoCompactHeader<Variable name="channel" />
+                      </ObjectName>
+                      <Layout>horizontal</Layout>
+                      <Size>0me,28f</Size>
+                      <SizePolicy>me,f</SizePolicy>
+                      <Children>
+                        <Label>
+                          <ObjectName>WaveformInfo_Title</ObjectName>
+                          <Text>Deck <Variable name="channel" />
+                          </Text>
+                          <Size>0me,28f</Size>
+                          <SizePolicy>me,f</SizePolicy>
+                        </Label>
+                      </Children>
+                    </WidgetGroup>
+                    <WidgetGroup>
+                      <Size>0me,4f</Size>
+                      <SizePolicy>me,f</SizePolicy>
+                    </WidgetGroup>
+                    <WidgetGroup>
+                      <Layout>horizontal</Layout>
+                      <Size>0me,30f</Size>
+                      <SizePolicy>me,f</SizePolicy>
+                      <Children>
+                        <Label>
+                          <ObjectName>WaveformInfoCompactKeyLabel</ObjectName>
+                          <Text>KEY</Text>
+                          <Size>20f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                        </Label>
+                        <Key>
+                          <ObjectName>WaveformInfoCompactKey</ObjectName>
+                          <Size>28f,30f</Size>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],visual_key</ConfigKey>
+                          </Connection>
+                        </Key>
+                        <WidgetGroup>
+                          <Size>2f,0me</Size>
+                          <SizePolicy>f,me</SizePolicy>
+                        </WidgetGroup>
+                        <Label>
+                          <ObjectName>WaveformInfoCompactLoopLabel</ObjectName>
+                          <Text>LOOP</Text>
+                          <Size>26f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                        </Label>
+                        <BeatSpinBox>
+                          <ObjectName>WaveformInfoCompactLoop</ObjectName>
+                          <TooltipId>beatloop_size</TooltipId>
+                          <Value>[Channel<Variable name="channel" />],beatloop_size</Value>
+                          <Size>24f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                        </BeatSpinBox>
+                        <WidgetGroup>
+                          <Size>2f,0me</Size>
+                          <SizePolicy>f,me</SizePolicy>
+                        </WidgetGroup>
+                        <Label>
+                          <ObjectName>WaveformInfoCompactJumpLabel</ObjectName>
+                          <Text>JUMP</Text>
+                          <Size>26f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                        </Label>
+                        <BeatSpinBox>
+                          <ObjectName>WaveformInfoCompactJump</ObjectName>
+                          <TooltipId>beatjump_size</TooltipId>
+                          <Value>[Channel<Variable name="channel" />],beatjump_size</Value>
+                          <Size>24f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                        </BeatSpinBox>
+                        <WidgetGroup>
+                          <Size>0me,0me</Size>
+                          <SizePolicy>me,me</SizePolicy>
+                        </WidgetGroup>
+                      </Children>
+                    </WidgetGroup>
+                  </Children>
+                </WidgetGroup>
+                <WidgetGroup>
+                  <ObjectName>WaveformInfoCompactIcons</ObjectName>
+                  <Layout>vertical</Layout>
+                  <Size>0me,80f</Size>
+                  <SizePolicy>me,f</SizePolicy>
+                  <Children>
+                    <WidgetGroup>
+                      <ObjectName>WaveformInfoCompactIconRow</ObjectName>
+                      <Layout>horizontal</Layout>
+                      <Size>0me,34f</Size>
+                      <SizePolicy>me,f</SizePolicy>
+                      <Children>
+                        <WidgetGroup>
+                          <Size>0me,0me</Size>
+                          <SizePolicy>me,me</SizePolicy>
+                        </WidgetGroup>
+                        <PushButton>
+                          <ObjectName>WaveformInfoCompactSyncButton</ObjectName>
+                          <Size>38f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                          <NumberStates>2</NumberStates>
+                          <State>
+                            <Number>0</Number>
+                          </State>
+                          <State>
+                            <Number>1</Number>
+                          </State>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],sync_enabled</ConfigKey>
+                            <ButtonState>LeftButton</ButtonState>
+                          </Connection>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],sync_enabled</ConfigKey>
+                            <BindProperty>highlight</BindProperty>
+                          </Connection>
+                        </PushButton>
+                        <WidgetGroup>
+                          <Size>8f,0me</Size>
+                          <SizePolicy>f,me</SizePolicy>
+                        </WidgetGroup>
+                        <PushButton>
+                          <ObjectName>WaveformInfoCompactSyncLeaderButton</ObjectName>
+                          <Size>38f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                          <NumberStates>2</NumberStates>
+                          <State>
+                            <Number>0</Number>
+                          </State>
+                          <State>
+                            <Number>1</Number>
+                          </State>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],sync_leader</ConfigKey>
+                            <ButtonState>LeftButton</ButtonState>
+                          </Connection>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],sync_leader</ConfigKey>
+                            <BindProperty>highlight</BindProperty>
+                          </Connection>
+                        </PushButton>
+                        <WidgetGroup>
+                          <Size>8f,0me</Size>
+                          <SizePolicy>f,me</SizePolicy>
+                        </WidgetGroup>
+                        <PushButton>
+                          <ObjectName>WaveformInfoCompactSyncKeyButton</ObjectName>
+                          <Size>38f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                          <NumberStates>2</NumberStates>
+                          <State>
+                            <Number>0</Number>
+                          </State>
+                          <State>
+                            <Number>1</Number>
+                          </State>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],sync_key</ConfigKey>
+                            <ButtonState>LeftButton</ButtonState>
+                          </Connection>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],sync_key</ConfigKey>
+                            <BindProperty>highlight</BindProperty>
+                          </Connection>
+                        </PushButton>
+                        <WidgetGroup>
+                          <Size>0me,0me</Size>
+                          <SizePolicy>me,me</SizePolicy>
+                        </WidgetGroup>
+                      </Children>
+                    </WidgetGroup>
+                    <WidgetGroup>
+                      <ObjectName>WaveformInfoCompactIconRow</ObjectName>
+                      <Layout>horizontal</Layout>
+                      <Size>0me,34f</Size>
+                      <SizePolicy>me,f</SizePolicy>
+                      <Children>
+                        <WidgetGroup>
+                          <Size>0me,0me</Size>
+                          <SizePolicy>me,me</SizePolicy>
+                        </WidgetGroup>
+                        <PushButton>
+                          <ObjectName>WaveformInfoCompactQuantizeButton</ObjectName>
+                          <Size>38f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                          <NumberStates>2</NumberStates>
+                          <State>
+                            <Number>0</Number>
+                          </State>
+                          <State>
+                            <Number>1</Number>
+                          </State>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],quantize</ConfigKey>
+                            <ButtonState>LeftButton</ButtonState>
+                          </Connection>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],quantize</ConfigKey>
+                            <BindProperty>highlight</BindProperty>
+                          </Connection>
+                        </PushButton>
+                        <WidgetGroup>
+                          <Size>8f,0me</Size>
+                          <SizePolicy>f,me</SizePolicy>
+                        </WidgetGroup>
+                        <PushButton>
+                          <ObjectName>WaveformInfoCompactRepeatButton</ObjectName>
+                          <Size>38f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                          <NumberStates>2</NumberStates>
+                          <State>
+                            <Number>0</Number>
+                          </State>
+                          <State>
+                            <Number>1</Number>
+                          </State>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],repeat</ConfigKey>
+                            <ButtonState>LeftButton</ButtonState>
+                          </Connection>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],repeat</ConfigKey>
+                            <BindProperty>highlight</BindProperty>
+                          </Connection>
+                        </PushButton>
+                        <WidgetGroup>
+                          <Size>8f,0me</Size>
+                          <SizePolicy>f,me</SizePolicy>
+                        </WidgetGroup>
+                        <PushButton>
+                          <ObjectName>WaveformInfoCompactMasterTempoButton</ObjectName>
+                          <Size>38f,30f</Size>
+                          <SizePolicy>f,f</SizePolicy>
+                          <NumberStates>2</NumberStates>
+                          <State>
+                            <Number>0</Number>
+                          </State>
+                          <State>
+                            <Number>1</Number>
+                          </State>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],keylock</ConfigKey>
+                            <ButtonState>LeftButton</ButtonState>
+                          </Connection>
+                          <Connection>
+                            <ConfigKey>[Channel<Variable name="channel" />],keylock</ConfigKey>
+                            <BindProperty>highlight</BindProperty>
+                          </Connection>
+                        </PushButton>
+                        <WidgetGroup>
+                          <Size>0me,0me</Size>
+                          <SizePolicy>me,me</SizePolicy>
+                        </WidgetGroup>
+                      </Children>
+                    </WidgetGroup>
+                  </Children>
+                </WidgetGroup>
+              </Children>
+            </WidgetGroup>
+          </Children>
+        </WidgetStack>
+      </Children>
+    </WidgetGroup>
+    <WidgetGroup><Layout>stacked</Layout><SizePolicy>me,me</SizePolicy><Children>
+      <WidgetGroup><Layout>horizontal</Layout><SizePolicy>me,me</SizePolicy><Children>
+        <WidgetGroup><Size>0me,0me</Size></WidgetGroup>
 
-              <WidgetGroup>
-                <ObjectName>WaveformInfo_Sync_Container</ObjectName>
-                <Layout>horizontal</Layout>
-                <SizePolicy>me,min</SizePolicy>
-                <Align>center</Align>
-                <Children>
-                  <Template src="skin:templates/toggle_button.xml">
-                    <SetVariable name="TooltipId">sync_enabled</SetVariable>
-                    <SetVariable name="ObjectName">WaveformInfo_SyncButton</SetVariable>
-                    <SetVariable name="Size">22f,22f</SetVariable>
-                    <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel"/>],sync_enabled</SetVariable>
-                  </Template>
+    <WidgetGroup>
+      <ObjectName>WaveformLoopIndividualContainer</ObjectName>
+      <Layout>horizontal</Layout><Size>0min,0me</Size><SizePolicy>min,me</SizePolicy>
+      <Connection><ConfigKey>[Skin],show_loop_panel</ConfigKey><Transform><Not/></Transform><BindProperty>visible</BindProperty></Connection>
+      <Children>
+    <WidgetGroup>
+      <ObjectName>WaveformLoopPanel</ObjectName>
+      <Layout>vertical</Layout>
+      <Size>210f,0me</Size>
+      <SizePolicy>f,me</SizePolicy>
+      <Connection>
+        <ConfigKey>[Channel<Variable name="channel" />],loop_enabled</ConfigKey>
+        <BindProperty>visible</BindProperty>
+      </Connection>
+      <Children>
+        <Template src="skin:loop_deck.xml">
+          <SetVariable name="channel">
+            <Variable name="channel" />
+          </SetVariable>
+        </Template>
+      </Children>
+    </WidgetGroup>
+      </Children>
+    </WidgetGroup>
+    <WidgetGroup>
+      <ObjectName>WaveformLoopAllPanel</ObjectName>
+      <Layout>vertical</Layout>
+      <Size>210f,0me</Size>
+      <SizePolicy>f,me</SizePolicy>
+      <Connection>
+        <ConfigKey>[Skin],show_loop_panel</ConfigKey>
+        <BindProperty>visible</BindProperty>
+      </Connection>
+      <Children>
+        <Template src="skin:loop_deck.xml">
+          <SetVariable name="channel">
+            <Variable name="channel" />
+          </SetVariable>
+        </Template>
+      </Children>
+    </WidgetGroup>
+<WidgetGroup><Size>220f,0me</Size><Connection><ConfigKey>[Skin],show_effects</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup></Children></WidgetGroup>
+    <Visual>
+      <TooltipId>waveform_display</TooltipId>
+      <ObjectName>Waveform<Variable name="channel" />
+      </ObjectName>
+      <Channel>
+        <Variable name="channel" />
+      </Channel>
+      <BgColor>
+        <Variable name="BgColor" />
+      </BgColor>
+      <SignalHighColor>
+        <Variable name="SignalHighColor" />
+      </SignalHighColor>
+      <SignalMidColor>
+        <Variable name="SignalMidColor" />
+      </SignalMidColor>
+      <SignalLowColor>
+        <Variable name="SignalLowColor" />
+      </SignalLowColor>
+      <SignalRGBHighColor>
+        <Variable name="SignalRGBHighColor" />
+      </SignalRGBHighColor>
+      <SignalRGBMidColor>
+        <Variable name="SignalRGBMidColor" />
+      </SignalRGBMidColor>
+      <SignalRGBLowColor>
+        <Variable name="SignalRGBLowColor" />
+      </SignalRGBLowColor>
+      <SignalColor>
+        <Variable name="SignalColor" />
+      </SignalColor>
+      <BeatColor>
+        <Variable name="BeatColor" />
+      </BeatColor>
+      <PlayPosColor>
+        <Variable name="PlayPosColor" />
+      </PlayPosColor>
+      <EndOfTrackColor>
+        <Variable name="EndOfTrackColor" />
+      </EndOfTrackColor>
+      <Mark>
+        <Control>cue_point</Control>
+        <Text>CUE</Text>
+        <Color>#ff6000</Color>
+        <TextColor>#ff6000</TextColor>
+        <Align>bottom|left</Align>
+      </Mark>
+      <Mark>
+        <Control>hotcue_1_position</Control>
+        <Text>1</Text>
+        <Color>#00FFFF</Color>
+        <TextColor>#00ffff</TextColor>
+        <Align>top|right</Align>
+      </Mark>
+      <Mark>
+        <Control>hotcue_2_position</Control>
+        <Text>2</Text>
+        <Color>#00FF44</Color>
+        <TextColor>#00FF44</TextColor>
+        <Align>top|right</Align>
+      </Mark>
+      <Mark>
+        <Control>hotcue_3_position</Control>
+        <Text>3</Text>
+        <Color>#FF5500</Color>
+        <TextColor>#FF5500</TextColor>
+        <Align>top|right</Align>
+      </Mark>
+      <Mark>
+        <Control>hotcue_4_position</Control>
+        <Text>4</Text>
+        <Color>#FFFF00</Color>
+        <TextColor>#FFFF00</TextColor>
+        <Align>top|right</Align>
+      </Mark>
+      <Mark>
+        <Control>hotcue_5_position</Control>
+        <Text>5</Text>
+        <Color>#9d4cfd</Color>
+        <TextColor>#9d4cfd</TextColor>
+        <Align>top|right</Align>
+      </Mark>
+      <Mark>
+        <Control>loop_start_position</Control>
+        <Text>LOOP IN</Text>
+        <Color>#6ee128</Color>
+        <TextColor>#6ee128</TextColor>
+        <Align>bottom</Align>
+      </Mark>
+      <Mark>
+        <Control>loop_end_position</Control>
+        <Text>LOOP OUT</Text>
+        <Color>#6ee128</Color>
+        <TextColor>#6ee128</TextColor>
+        <Align>bottom</Align>
+      </Mark>
+      <MarkRange>
+        <StartControl>loop_start_position</StartControl>
+        <EndControl>loop_end_position</EndControl>
+        <EnabledControl>loop_enabled</EnabledControl>
+        <Color>#6ee128</Color>
+        <Opacity>0.8</Opacity>
+        <DisabledColor>#acacac</DisabledColor>
+        <DisabledOpacity>0.4</DisabledOpacity>
+      </MarkRange>
+    </Visual>
+    </Children></WidgetGroup>
+  </Children>
+</WidgetGroup>
 
-                  <PushButton>
-                    <TooltipId>sync_leader</TooltipId>
-                    <ObjectName>WaveformInfo_SyncLeaderButton</ObjectName>
-                    <Size>22f,22f</Size>
-                    <NumberStates>2</NumberStates>
-                    <State><Number>0</Number></State>
-                    <State><Number>1</Number></State>
-                    <Connection>
-                      <ConfigKey>[Channel<Variable name="channel"/>],sync_leader</ConfigKey>
-                      <ButtonState>LeftButton</ButtonState>
-                    </Connection>
-                    <Connection>
-                      <ConfigKey>[Channel<Variable name="channel"/>],sync_leader</ConfigKey>
-                      <BindProperty>highlight</BindProperty>
-                    </Connection>
-                  </PushButton>
-
-                  <Template src="skin:templates/toggle_button.xml">
-                    <SetVariable name="TooltipId">keylock</SetVariable>
-                    <SetVariable name="ObjectName">WaveformInfo_KeylockButton</SetVariable>
-                    <SetVariable name="Size">22f,22f</SetVariable>
-                    <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel"/>],keylock</SetVariable>
-                  </Template>
-                </Children>
-              </WidgetGroup>
-
-              <WidgetGroup>
-                <ObjectName>WaveformInfo_Quantize_Container</ObjectName>
-                <Layout>horizontal</Layout>
-                <SizePolicy>me,min</SizePolicy>
-                <Align>center</Align>
-                <Children>
-                  <Template src="skin:templates/toggle_button.xml">
-                    <SetVariable name="TooltipId">quantize</SetVariable>
-                    <SetVariable name="ObjectName">WaveformInfo_QuantizeButton</SetVariable>
-                    <SetVariable name="Size">22f,22f</SetVariable>
-                    <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel"/>],quantize</SetVariable>
-                  </Template>
-                  
-                  <Template src="skin:templates/toggle_button.xml">
-                    <SetVariable name="TooltipId">bpmlock</SetVariable>
-                    <SetVariable name="ObjectName">WaveformInfo_BeatlockButton</SetVariable>
-                    <SetVariable name="Size">22f,22f</SetVariable>
-                    <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel"/>],beatlock</SetVariable>
-                  </Template>
-                  
-                  <Template src="skin:templates/toggle_button.xml">
-                    <SetVariable name="TooltipId">beats_translate_curpos</SetVariable>
-                    <SetVariable name="ObjectName">WaveformInfo_HalfBeatShiftButton</SetVariable>
-                    <SetVariable name="Size">22f,22f</SetVariable>
-                    <SetVariable name="LeftConnectionControl">[Channel<Variable name="channel"/>],beats_translate_half</SetVariable>
-                  </Template>
-                </Children>
-              </WidgetGroup>
-
-              <WidgetGroup>
-                <ObjectName>WaveformInfo_Fill</ObjectName>
-                <SizePolicy>me,me</SizePolicy>
-              </WidgetGroup>
-              
-            </Children>
-          </WidgetGroup>
-        </Children>
-      </WidgetGroup>
-
-      <Visual>
-        <TooltipId>waveform_display</TooltipId>
-        <ObjectName>Waveform<Variable name="channel"/></ObjectName>
-        <Channel><Variable name="channel"/></Channel>
-        <BgColor><Variable name="BgColor"/></BgColor>
-        <SignalHighColor><Variable name="SignalHighColor"/></SignalHighColor>
-        <SignalMidColor><Variable name="SignalMidColor"/></SignalMidColor>
-        <SignalLowColor><Variable name="SignalLowColor"/></SignalLowColor>
-        <SignalRGBHighColor><Variable name="SignalRGBHighColor"/></SignalRGBHighColor>
-        <SignalRGBMidColor><Variable name="SignalRGBMidColor"/></SignalRGBMidColor>
-        <SignalRGBLowColor><Variable name="SignalRGBLowColor"/></SignalRGBLowColor>
-        <SignalColor><Variable name="SignalColor"/></SignalColor>
-        <BeatColor><Variable name="BeatColor"/></BeatColor>
-        <PlayPosColor><Variable name="PlayPosColor"/></PlayPosColor>
-        <EndOfTrackColor><Variable name="EndOfTrackColor"/></EndOfTrackColor>
-        
-     
-        
-        <Mark>
-          <Control>cue_point</Control>
-          <Text>CUE</Text>
-          <Color>#ff6000</Color>
-          <TextColor>#ff6000</TextColor>
-          <Align>bottom|left</Align>
-        </Mark>
-        <Mark>
-          <Control>hotcue_1_position</Control>
-          <Text>1</Text>
-          <Color>#00FFFF</Color>
-          <TextColor>#00ffff</TextColor>
-          <Align>top|right</Align>
-        </Mark>
-        <Mark>
-          <Control>hotcue_2_position</Control>
-          <Text>2</Text>
-          <Color>#00FF44</Color>
-          <TextColor>#00FF44</TextColor>
-          <Align>top|right</Align>
-        </Mark>
-        <Mark>
-          <Control>hotcue_3_position</Control>
-          <Text>3</Text>
-          <Color>#FF5500</Color>
-          <TextColor>#FF5500</TextColor>
-          <Align>top|right</Align>
-        </Mark>
-        <Mark>
-          <Control>hotcue_4_position</Control>
-          <Text>4</Text>
-          <Color>#FFFF00</Color>
-          <TextColor>#FFFF00</TextColor>
-          <Align>top|right</Align>
-        </Mark>
-        <Mark>
-          <Control>hotcue_5_position</Control>
-          <Text>5</Text>
-          <Color>#9d4cfd</Color>
-          <TextColor>#9d4cfd</TextColor>
-          <Align>top|right</Align>
-        </Mark>
-
-        <Mark>
-          <Control>loop_start_position</Control>
-          <Text>LOOP IN</Text>
-          <Color>#6ee128</Color>
-          <TextColor>#6ee128</TextColor>
-          <Align>bottom</Align>
-        </Mark>
-        <Mark>
-          <Control>loop_end_position</Control>
-          <Text>LOOP OUT</Text>
-          <Color>#6ee128</Color>
-          <TextColor>#6ee128</TextColor>
-          <Align>bottom</Align>
-        </Mark>
-        <MarkRange>
-          <StartControl>loop_start_position</StartControl>
-          <EndControl>loop_end_position</EndControl>
-          <EnabledControl>loop_enabled</EnabledControl>
-          <Color>#6ee128</Color>
-          <Opacity>0.8</Opacity>
-          <DisabledColor>#acacac</DisabledColor>
-          <DisabledOpacity>0.4</DisabledOpacity>
-        </MarkRange>
-      </Visual>
-    </Children>
-  </WidgetGroup>
 </Template>

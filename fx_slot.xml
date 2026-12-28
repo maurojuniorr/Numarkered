@@ -1,0 +1,13 @@
+<Template>
+  <WidgetGroup>
+    <Layout>vertical</Layout><Size>220f,0me</Size><SizePolicy>f,me</SizePolicy>
+    <Connection>
+      <ConfigKey>[Skin],show_effects</ConfigKey>
+      <Transform><IsEqual><Variable name="visible_state"/></IsEqual></Transform>
+      <BindProperty>visible</BindProperty>
+    </Connection>
+    <Children>
+      <Template src="skin:fx_panel.xml"><SetVariable name="unit"><Variable name="unit"/></SetVariable></Template>
+    </Children>
+  </WidgetGroup>
+</Template>

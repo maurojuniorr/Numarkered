@@ -2,164 +2,33 @@
   <WidgetGroup>
     <ObjectName>BeatFX_Container</ObjectName>
     <Layout>vertical</Layout>
-    <Size>150f,0me</Size> <SizePolicy>min,me</SizePolicy>
-
+    <Size>220f,0me</Size><SizePolicy>f,me</SizePolicy>
     <Connection>
       <ConfigKey>[Skin],show_effects</ConfigKey>
       <BindProperty>visible</BindProperty>
     </Connection>
-
     <Children>
-      
-      <!-- <WidgetGroup>
-        <ObjectName>BeatFX_Header</ObjectName>
-        <Layout>vertical</Layout>
-        <Size>0me,16p</Size>
-        <Children>
-          <Label><ObjectName>BeatFX_Title</ObjectName><Text>EFFECTS</Text></Label>
-        </Children>
-      </WidgetGroup> -->
-
-      <Template src="skin:effect.xml">
-        <SetVariable name="rack">1</SetVariable>
-        <SetVariable name="unit">1</SetVariable>
-        <SetVariable name="effect">1</SetVariable>
-      </Template>
-      
       <WidgetGroup>
-        <ObjectName>BeatFX_BottomControls_U1</ObjectName>
-        <Layout>vertical</Layout>
+        <Layout>vertical</Layout><Size>0me,47me</Size><SizePolicy>me,me</SizePolicy>
         <Children>
-          
-
           <WidgetGroup>
-            <ObjectName>BeatFX_ChannelSelect</ObjectName>
-            <Layout>vertical</Layout>
-            <Children>
-              <Label><ObjectName>BeatFX_ChannelSelectLabel</ObjectName><Text>CH SELECT | MIX</Text></Label>
-              <WidgetGroup>
-            <ObjectName>BeatFX_MasterSection</ObjectName>
-            <Layout>vertical</Layout>
-            <Children>
-              
-              <VuMeter>
-                <ObjectName>EffectMeter</ObjectName>
-                <Size>0me,5p</Size>
-                <PathBack scalemode="STRETCH">icons/effect_meter_bg.png</PathBack>
-                <PathVu scalemode="STRETCH">icons/effect_meter_fg.png</PathVu>
-                <Horizontal>true</Horizontal>
-                <PeakHoldSize>0</PeakHoldSize>
-                <PeakHoldTime>0</PeakHoldTime>
-                <PeakFallTime>0</PeakFallTime>
-                <PeakFallStep>0</PeakFallStep>
-                <Connection>
-                  <ConfigKey>[EffectRack1_EffectUnit1],mix</ConfigKey>
-                </Connection>
-              </VuMeter>
-            </Children>
-          </WidgetGroup>
-              <WidgetGroup>
-                <ObjectName>BeatFX_ChannelButtons</ObjectName>
-                <Layout>horizontal</Layout>
-                
-                <Size>0me,25f</Size>
-                <SizePolicy>me,f</SizePolicy>
-                <MaximumSize>-1,25</MaximumSize>
-                
-                <Children>
-                  
-                  <PushButton><Size>0me,20f</Size><SizePolicy>me,f</SizePolicy><NumberStates>2</NumberStates><State><Number>0</Number><Text>1</Text></State><State><Number>1</Number><Text>1</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit1],group_[Channel1]_enable</ConfigKey><ConnectValueToWidget>true</ConnectValueToWidget></Connection></PushButton>
-                  
-                  <WidgetGroup><Size>4f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
-
-                  <PushButton><Size>0me,20f</Size><SizePolicy>me,f</SizePolicy><NumberStates>2</NumberStates><State><Number>0</Number><Text>2</Text></State><State><Number>1</Number><Text>2</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit1],group_[Channel2]_enable</ConfigKey><ConnectValueToWidget>true</ConnectValueToWidget></Connection></PushButton>
-                  
-                  <WidgetGroup><Size>4f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
-
-                  <PushButton><Size>0me,20f</Size><SizePolicy>me,f</SizePolicy><NumberStates>2</NumberStates><State><Number>0</Number><Text>3</Text></State><State><Number>1</Number><Text>3</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit1],group_[Channel3]_enable</ConfigKey><ConnectValueToWidget>true</ConnectValueToWidget></Connection></PushButton>
-                  
-                  <WidgetGroup><Size>4f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
-
-                  <PushButton><Size>0me,20f</Size><SizePolicy>me,f</SizePolicy><NumberStates>2</NumberStates><State><Number>0</Number><Text>4</Text></State><State><Number>1</Number><Text>4</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit1],group_[Channel4]_enable</ConfigKey><ConnectValueToWidget>true</ConnectValueToWidget></Connection></PushButton>
-                
-                </Children>
-              </WidgetGroup>
-            </Children>
+            <Layout>vertical</Layout><Size>0me,0me</Size><SizePolicy>me,me</SizePolicy>
+            <Connection><ConfigKey>[Skin],show_effects</ConfigKey><Transform><IsEqual>3</IsEqual><Not/></Transform><BindProperty>visible</BindProperty></Connection>
+            <Children><Template src="skin:fx_panel.xml"><SetVariable name="unit">1</SetVariable></Template></Children>
           </WidgetGroup>
         </Children>
       </WidgetGroup>
-
-      <WidgetGroup><Size>0me,2p</Size></WidgetGroup>
-
-      <Template src="skin:effect.xml">
-        <SetVariable name="rack">1</SetVariable>
-        <SetVariable name="unit">2</SetVariable>
-        <SetVariable name="effect">1</SetVariable>
-      </Template>
-      
+      <WidgetGroup><Size>0me,4p</Size></WidgetGroup>
       <WidgetGroup>
-        <ObjectName>BeatFX_BottomControls_U2</ObjectName>
-        <Layout>vertical</Layout>
+        <Layout>vertical</Layout><Size>0me,47me</Size><SizePolicy>me,me</SizePolicy>
         <Children>
-          
-
           <WidgetGroup>
-            <ObjectName>BeatFX_ChannelSelect</ObjectName>
-            <Layout>vertical</Layout>
-            <Children>
-              <Label><ObjectName>BeatFX_ChannelSelectLabel</ObjectName><Text>CH SELECT | MIX</Text></Label>
-              <WidgetGroup>
-                <ObjectName>BeatFX_MasterSection</ObjectName>
-                <Layout>vertical</Layout>
-                <Children>
-                  
-                  <VuMeter>
-                    <ObjectName>EffectMeter</ObjectName>
-                    <Size>0me,5p</Size>
-                    <PathBack scalemode="STRETCH">icons/effect_meter_bg.png</PathBack>
-                    <PathVu scalemode="STRETCH">icons/effect_meter_fg.png</PathVu>
-                    <Horizontal>true</Horizontal>
-                    <PeakHoldSize>0</PeakHoldSize>
-                    <PeakHoldTime>0</PeakHoldTime>
-                    <PeakFallTime>0</PeakFallTime>
-                    <PeakFallStep>0</PeakFallStep>
-                    <Connection>
-                      <ConfigKey>[EffectRack1_EffectUnit2],mix</ConfigKey>
-                    </Connection>
-                  </VuMeter>
-                </Children>
-              </WidgetGroup>
-              <WidgetGroup>
-                <ObjectName>BeatFX_ChannelButtons</ObjectName>
-                <Layout>horizontal</Layout>
-                
-                <Size>0me,25f</Size>
-                <SizePolicy>me,f</SizePolicy>
-                <MaximumSize>-1,25</MaximumSize>
-                
-                <Children>
-                  
-                  <PushButton><Size>0me,20f</Size><SizePolicy>me,f</SizePolicy><NumberStates>2</NumberStates><State><Number>0</Number><Text>1</Text></State><State><Number>1</Number><Text>1</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit2],group_[Channel1]_enable</ConfigKey><ConnectValueToWidget>true</ConnectValueToWidget></Connection></PushButton>
-                  
-                  <WidgetGroup><Size>4f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
-
-                  <PushButton><Size>0me,20f</Size><SizePolicy>me,f</SizePolicy><NumberStates>2</NumberStates><State><Number>0</Number><Text>2</Text></State><State><Number>1</Number><Text>2</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit2],group_[Channel2]_enable</ConfigKey><ConnectValueToWidget>true</ConnectValueToWidget></Connection></PushButton>
-                  
-                  <WidgetGroup><Size>4f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
-
-                  <PushButton><Size>0me,20f</Size><SizePolicy>me,f</SizePolicy><NumberStates>2</NumberStates><State><Number>0</Number><Text>3</Text></State><State><Number>1</Number><Text>3</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit2],group_[Channel3]_enable</ConfigKey><ConnectValueToWidget>true</ConnectValueToWidget></Connection></PushButton>
-                  
-                  <WidgetGroup><Size>4f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
-
-                  <PushButton><Size>0me,20f</Size><SizePolicy>me,f</SizePolicy><NumberStates>2</NumberStates><State><Number>0</Number><Text>4</Text></State><State><Number>1</Number><Text>4</Text></State><Connection><ConfigKey>[EffectRack1_EffectUnit2],group_[Channel4]_enable</ConfigKey><ConnectValueToWidget>true</ConnectValueToWidget></Connection></PushButton>
-                
-                </Children>
-              </WidgetGroup>
-            </Children>
+            <Layout>vertical</Layout><Size>0me,0me</Size><SizePolicy>me,me</SizePolicy>
+            <Connection><ConfigKey>[Skin],show_effects</ConfigKey><Transform><IsEqual>2</IsEqual><Not/></Transform><BindProperty>visible</BindProperty></Connection>
+            <Children><Template src="skin:fx_panel.xml"><SetVariable name="unit">2</SetVariable></Template></Children>
           </WidgetGroup>
         </Children>
       </WidgetGroup>
-
     </Children>
   </WidgetGroup>
 </Template>

@@ -4,20 +4,223 @@
 		<author>Mauro Junior / Sven Boekelder</author>
 		<version>2.5.0</version>
 		<description>Numark inspired theme for smaller screen resolutions</description>
-		<language>*</language>
+		<language>en</language>
 		<license>GPL</license>
 		<attributes>
 			<attribute config_key="[App],num_decks">4</attribute>
 			<attribute persist="true" config_key="[Skin],layer_left">0</attribute>
 			<attribute persist="true" config_key="[Skin],layer_right">0</attribute>
-			<attribute config_key="[App],num_samplers">16</attribute>
+			<attribute persist="true" config_key="[Skin],show_4decks">0</attribute>
+			<attribute config_key="[Skin],show_loop_panel_1">0</attribute>
+			<attribute config_key="[Skin],show_loop_panel_2">0</attribute>
+			<attribute config_key="[Skin],show_loop_panel_3">0</attribute>
+			<attribute config_key="[Skin],show_loop_panel_4">0</attribute>
+			<attribute config_key="[App],num_samplers">64</attribute>
 			<attribute persist="true" config_key="[Skin],show_maximized_library">0</attribute>
+			<attribute persist="true" config_key="[Skin],show_library_sidebar">1</attribute>
 			<attribute persist="true" config_key="[Master],skin_settings">0</attribute>
 			<attribute persist="true" config_key="[Skin],show_microphones">0</attribute>
 			<attribute persist="true" config_key="[VinylControl],show_vinylcontrol">0</attribute>
 			<attribute persist="true" config_key="[Skin],show_preview_decks">0</attribute>
 			<attribute persist="true" config_key="[Skin],show_library_coverart">0</attribute>
 			<attribute persist="true" config_key="[Skin],show_effects">0</attribute>
+			<attribute persist="true" config_key="[Skin],show_loop_panel">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_selected">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_page">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_1">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_2">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_3">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_4">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_5">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_6">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_7">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_8">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_9">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_10">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_11">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_12">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_13">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_14">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_15">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_16">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_17">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_18">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_19">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_20">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_21">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_22">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_23">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_24">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_25">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_26">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_27">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_28">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_29">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_30">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_31">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_32">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_33">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_34">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_35">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_36">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_37">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_38">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_39">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_40">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_41">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_42">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_43">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_44">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_45">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_46">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_47">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_48">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_49">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_50">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_51">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_52">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_53">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_54">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_55">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_56">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_57">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_58">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_59">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_60">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_61">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_62">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_63">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_trigger_64">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_info_expanded">0</attribute>
+			<attribute config_key="[Skin],show_sampler_details">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_1">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_2">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_3">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_4">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_5">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_6">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_7">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_8">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_9">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_10">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_11">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_12">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_13">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_14">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_15">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_16">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_17">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_18">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_19">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_20">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_21">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_22">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_23">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_24">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_25">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_26">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_27">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_28">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_29">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_30">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_31">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_32">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_33">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_34">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_35">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_36">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_37">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_38">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_39">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_40">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_41">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_42">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_43">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_44">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_45">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_46">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_47">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_48">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_49">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_50">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_51">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_52">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_53">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_54">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_55">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_56">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_57">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_58">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_59">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_60">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_61">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_62">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_63">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_color_64">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_1">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_2">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_3">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_4">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_5">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_6">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_7">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_8">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_9">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_10">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_11">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_12">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_13">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_14">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_15">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_16">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_17">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_18">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_19">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_20">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_21">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_22">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_23">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_24">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_25">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_26">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_27">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_28">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_29">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_30">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_31">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_32">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_33">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_34">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_35">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_36">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_37">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_38">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_39">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_40">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_41">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_42">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_43">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_44">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_45">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_46">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_47">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_48">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_49">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_50">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_51">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_52">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_53">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_54">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_55">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_56">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_57">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_58">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_59">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_60">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_61">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_62">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_63">0</attribute>
+			<attribute persist="true" config_key="[Skin],sampler_pad_mode_64">0</attribute>
 		</attributes>
 	</manifest>
 	

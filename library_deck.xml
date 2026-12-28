@@ -2,7 +2,7 @@
   <WidgetGroup>
     <ObjectName>Deck</ObjectName>
     <Layout>vertical</Layout>
-    <Size>380me,50me</Size>
+    <Size>0me,50me</Size>
     
     <Connection>
       <ConfigKey>[Skin],layer_<Variable name="side"/></ConfigKey>
@@ -89,8 +89,10 @@
               <TrackProperty>
                 <ObjectName>DeckTitle</ObjectName>
                 <TooltipId>track_title</TooltipId>
-                <Size>380me,-1</Size>
-                <Scrolling>true</Scrolling>
+                <Size>0me,-1</Size>
+                <SizePolicy>e,p</SizePolicy>
+                <MinimumSize>1,-1</MinimumSize>
+                <Alignment>left</Alignment>
                 <Property>title</Property>
                 <Channel><Variable name="channel"/></Channel>
                 <Elide>right</Elide>
@@ -119,6 +121,7 @@
             <PlayedOverlayColor>#40FFFFFF</PlayedOverlayColor>
             <PlayPosColor>#FFFFFF</PlayPosColor>
             <EndOfTrackColor>#EF4444</EndOfTrackColor>
+            <Connection><ConfigKey>[Channel<Variable name="channel"/>],playposition</ConfigKey><EmitOnDownPress>false</EmitOnDownPress></Connection>
             <Mark><Control>cue_point</Control><Color>#FF6B35</Color></Mark>
             <Mark><Control>hotcue_1_position</Control><Text>1</Text><Color>#00FFFF</Color></Mark>
             <Mark><Control>hotcue_2_position</Control><Text>2</Text><Color>#00FF44</Color></Mark>

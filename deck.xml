@@ -2,7 +2,7 @@
   <WidgetGroup>
     <ObjectName>Deck</ObjectName>
     <Layout>vertical</Layout>
-    <Size>380me,50me</Size>
+    <Size>0me,50me</Size>
     
     <Connection>
       <ConfigKey>[Skin],layer_<Variable name="side"/></ConfigKey>
@@ -103,8 +103,10 @@
               <TrackProperty>
                 <ObjectName>DeckTitle</ObjectName>
                 <TooltipId>track_title</TooltipId>
-                <Size>380me,-1</Size>
-                <Scrolling>true</Scrolling>
+                <Size>0me,-1</Size>
+                <SizePolicy>e,p</SizePolicy>
+                <MinimumSize>1,-1</MinimumSize>
+                <Alignment>left</Alignment>
                 <Property>title</Property>
                 <Channel><Variable name="channel"/></Channel>
                 <Elide>right</Elide>
@@ -189,43 +191,42 @@
                   <WidgetGroup>
                     <ObjectName>TrackBPMRangeContainer</ObjectName>
                     <Layout>vertical</Layout>
-                    <SizePolicy>f,min</SizePolicy>
-                    <MaximumSize>90,-1</MaximumSize>
-                    <Align>top</Align> 
-                    <Children> 
+                    <Size>72f,0me</Size>
+                    <SizePolicy>f,me</SizePolicy>
+                    <Children>
                       <Label>
-                        <ObjectName>DeckTempoTitle</ObjectName> 
+                        <ObjectName>DeckTempoTitle</ObjectName>
                         <Text>PITCH</Text>
-                        <SizePolicy>me,min</SizePolicy>
-                        <Size>-1,14p</Size> 
-                        <Align>left</Align>
-                      </Label>           
+                        <Alignment>center</Alignment>
+                        <Size>0me,18f</Size>
+                      </Label>
                       <WidgetGroup>
                         <ObjectName>DeckBPMRangePercent</ObjectName>
                         <Layout>horizontal</Layout>
-                        <Size>15,16p</Size>
-                        <MinimumSize>15,-1</MinimumSize>
+                        <Size>0me,26f</Size>
                         <Children>
-                          <Label><ObjectName>BPMRangePlusMinus</ObjectName><Text>±</Text><SizePolicy>f,min</SizePolicy></Label>
+                          <Label><ObjectName>BPMRangePlusMinus</ObjectName><Text>±</Text><Alignment>center</Alignment><Size>12f,26f</Size></Label>
                           <RateRange>
                             <ObjectName>RateDisplay</ObjectName>
-                            <SizePolicy>me,min</SizePolicy>
-                            <Channel><Variable name="channel" /></Channel>
+                            <Size>26f,26f</Size>
+                            <Channel><Variable name="channel"/></Channel>
                             <Display>range</Display>
                           </RateRange>
                         </Children>
                       </WidgetGroup>
                       <WidgetGroup>
-                        <ObjectName>RateDisplay<Variable name="channel"/></ObjectName>
+                        <ObjectName>DeckPitchValue</ObjectName>
                         <Layout>horizontal</Layout>
-                        <SizePolicy>me,min</SizePolicy>
+                        <Size>0me,18f</Size>
                         <Children>
                           <NumberRate>
-                            <SizePolicy>me,min</SizePolicy>
+                            <ObjectName>DeckPitchRate</ObjectName>
+                            <Alignment>right</Alignment>
+                            <Size>42f,18f</Size>
                             <Channel><Variable name="channel"/></Channel>
                             <NumberOfDigits>1</NumberOfDigits>
                           </NumberRate>
-                          <Label><ObjectName>BPMPercent</ObjectName><Text>%</Text><SizePolicy>f,min</SizePolicy></Label>
+                          <Label><ObjectName>BPMPercent</ObjectName><Text>%</Text><Alignment>left</Alignment><Size>12f,18f</Size></Label>
                         </Children>
                       </WidgetGroup>
                     </Children>
@@ -234,48 +235,34 @@
                   <WidgetGroup>
                     <ObjectName>TrackBPMContainer</ObjectName>
                     <Layout>vertical</Layout>
-                    <SizePolicy>f,min</SizePolicy>
-                    <MaximumSize>90,-1</MaximumSize>
-                    <Align>top</Align> 
+                    <Size>82f,0me</Size>
+                    <SizePolicy>f,me</SizePolicy>
                     <Children>
                       <Label>
                         <ObjectName>DeckTempoTitle</ObjectName>
-                        <Text>TEMPO</Text> <SizePolicy>me,min</SizePolicy>
-                        <Size>-1,14p</Size>
-                        <Align>left</Align>
+                        <Text>TEMPO</Text>
+                        <Alignment>center</Alignment>
+                        <Size>0me,18f</Size>
                       </Label>
-                      <WidgetGroup>
-                        <ObjectName>DeckBPMWrapper</ObjectName>
-                        <Layout>vertical</Layout>
-                        <SizePolicy>me,min</SizePolicy>
-                        <Align>center</Align>
-                        <Children>
-                          <NumberBpm>
-                            <ObjectName>DeckBPM</ObjectName>
-                            <TooltipId>visual_bpm</TooltipId>
-                            <SizePolicy>me,me</SizePolicy>
-                            <Channel><Variable name="channel"/></Channel>
-                            <Connection>
-                              <ConfigKey>[Channel<Variable name="channel"/>],visual_bpm</ConfigKey>
-                            </Connection>
-                          </NumberBpm>
-                          <WidgetGroup>
-                            <ObjectName>DeckBPMTitleWrapper</ObjectName>
-                            <Layout>horizontal</Layout>
-                            <SizePolicy>me,min</SizePolicy>
-                            <Children>
-                              <Label>
-                              <ObjectName>DeckBPMTitle</ObjectName>
-                              <Text>BPM</Text>
-                              <SizePolicy>me,min</SizePolicy>
-                            </Label>
-                            </Children>
-                          </WidgetGroup>
-                        </Children>
-                      </WidgetGroup>
+                      <NumberBpm>
+                        <ObjectName>DeckBPM</ObjectName>
+                        <Alignment>center</Alignment>
+                        <TooltipId>visual_bpm</TooltipId>
+                        <Size>0me,26f</Size>
+                        <SizePolicy>me,me</SizePolicy>
+                        <Channel><Variable name="channel"/></Channel>
+                        <Connection>
+                          <ConfigKey>[Channel<Variable name="channel"/>],visual_bpm</ConfigKey>
+                        </Connection>
+                      </NumberBpm>
+                      <Label>
+                        <ObjectName>DeckBPMTitle</ObjectName>
+                        <Text>BPM</Text>
+                        <Alignment>center</Alignment>
+                        <Size>0me,18f</Size>
+                      </Label>
                     </Children>
                   </WidgetGroup>
-
                 </Children>
               </WidgetGroup> 
 

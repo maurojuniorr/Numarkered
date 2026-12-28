@@ -1,0 +1,10 @@
+<Template>
+  <PushButton>
+    <ObjectName>SamplerToggle</ObjectName>
+    <SizePolicy>me,me</SizePolicy><MinimumSize>36,30</MinimumSize>
+    <NumberStates>2</NumberStates>
+    <State><Number>0</Number><Text><Variable name="text"/></Text></State>
+    <State><Number>1</Number><Text><Variable name="text"/></Text></State>
+    <Connection><ConfigKey>[Sampler<Variable name="sampler"/>],<Variable name="control"/></ConfigKey><ButtonState>LeftButton</ButtonState></Connection>
+  </PushButton>
+</Template>

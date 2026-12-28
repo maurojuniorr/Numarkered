@@ -27,7 +27,9 @@
                 <State><Number>0</Number><Text>Sidebar</Text></State>
                 <State><Number>1</Number><Text>Sidebar</Text></State>
                 <Connection>
-                  <ConfigKey>[Sidebar],sidebar_visible</ConfigKey>
+                  <ConfigKey>[Skin],show_library_sidebar</ConfigKey>
+                  <EmitOnPressAndRelease>true</EmitOnPressAndRelease>
+                  <ButtonState>LeftButton</ButtonState>
                 </Connection>
               </PushButton>
             </Children>
@@ -40,16 +42,16 @@
               <WidgetGroup>
                 <ObjectName>SidebarWrapper</ObjectName> 
                 <Layout>horizontal</Layout>
-                <Size>190me,0me</Size>
+                <Size>360me,0me</Size>
                 <SizePolicy>max,me</SizePolicy>
-                <MaximumSize>190,9999</MaximumSize>
+                <MaximumSize>360,9999</MaximumSize>
                 <Children>
                   <LibrarySidebar>
                     <ObjectName>LibrarySidebar</ObjectName>
                   </LibrarySidebar>
                 </Children>
                 <Connection>
-                  <ConfigKey>[Sidebar],sidebar_visible</ConfigKey>
+                  <ConfigKey>[Skin],show_library_sidebar</ConfigKey>
                   <BindProperty>visible</BindProperty>
                 </Connection>
               </WidgetGroup>
@@ -80,7 +82,7 @@
           
           <WidgetGroup>
             <Layout>stacked</Layout>
-            <SizePolicy>me,me</SizePolicy>
+            <SizePolicy>i,me</SizePolicy>
             <Children>
               <WidgetGroup>
                 <Layout>horizontal</Layout>
@@ -118,7 +120,7 @@
 
           <WidgetGroup>
             <Layout>stacked</Layout>
-            <SizePolicy>me,me</SizePolicy>
+            <SizePolicy>i,me</SizePolicy>
             <Children>
               <WidgetGroup>
                 <Layout>horizontal</Layout>

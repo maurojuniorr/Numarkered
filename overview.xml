@@ -19,24 +19,61 @@
             </Children>
           </WidgetGroup>
 
-          <Template src="skin:effects.xml"></Template>
         </Children>
       </WidgetGroup>
 
       <WidgetGroup>
         <ObjectName>Decks</ObjectName>
         <Layout>horizontal</Layout>
-        <SizePolicy>me,min</SizePolicy>
-        <MaximumSize>-1,150</MaximumSize>
+        <SizePolicy>me,e</SizePolicy>
+        <MaximumSize>-1,200</MaximumSize>
         <Children>
           <WidgetStack currentpage="[Skin],layer_left">
+            <SizePolicy>i,me</SizePolicy>
             <Children>
               <Template src="skin:deck.xml"><SetVariable name="channel">1</SetVariable><SetVariable name="side">left</SetVariable></Template>
               <Template src="skin:deck.xml"><SetVariable name="channel">3</SetVariable><SetVariable name="side">left</SetVariable></Template>
             </Children>
           </WidgetStack>
-          <WidgetGroup><Size>4p,0me</Size></WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>DeckVuMeters</ObjectName>
+            <Layout>horizontal</Layout><Size>42f,0me</Size><SizePolicy>f,me</SizePolicy>
+            <Connection><ConfigKey>[Skin],show_4decks</ConfigKey><Transform><Not/></Transform><BindProperty>visible</BindProperty></Connection>
+            <Children>
+              <WidgetGroup><Size>2f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
+              <WidgetStack currentpage="[Skin],layer_left">
+                <Size>18f,0me</Size><SizePolicy>f,me</SizePolicy>
+                <Children>
+                  <Template src="skin:deck_vu.xml"><SetVariable name="channel">1</SetVariable></Template>
+                  <Template src="skin:deck_vu.xml"><SetVariable name="channel">3</SetVariable></Template>
+                </Children>
+              </WidgetStack>
+              <WidgetGroup><Size>2f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
+              <WidgetStack currentpage="[Skin],layer_right">
+                <Size>18f,0me</Size><SizePolicy>f,me</SizePolicy>
+                <Children>
+                  <Template src="skin:deck_vu.xml"><SetVariable name="channel">2</SetVariable></Template>
+                  <Template src="skin:deck_vu.xml"><SetVariable name="channel">4</SetVariable></Template>
+                </Children>
+              </WidgetStack>
+              <WidgetGroup><Size>2f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
+            </Children>
+          </WidgetGroup>
+          <WidgetGroup>
+            <ObjectName>DeckVuMeters</ObjectName>
+            <Layout>horizontal</Layout><Size>78f,0me</Size><SizePolicy>f,me</SizePolicy>
+            <Connection><ConfigKey>[Skin],show_4decks</ConfigKey><BindProperty>visible</BindProperty></Connection>
+            <Children>
+              <WidgetGroup><Size>3f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
+              <Template src="skin:deck_vu.xml"><SetVariable name="channel">3</SetVariable></Template>
+              <Template src="skin:deck_vu.xml"><SetVariable name="channel">1</SetVariable></Template>
+              <Template src="skin:deck_vu.xml"><SetVariable name="channel">2</SetVariable></Template>
+              <Template src="skin:deck_vu.xml"><SetVariable name="channel">4</SetVariable></Template>
+              <WidgetGroup><Size>3f,0me</Size><SizePolicy>f,me</SizePolicy></WidgetGroup>
+            </Children>
+          </WidgetGroup>
           <WidgetStack currentpage="[Skin],layer_right">
+            <SizePolicy>i,me</SizePolicy>
             <Children>
               <Template src="skin:deck.xml"><SetVariable name="channel">2</SetVariable><SetVariable name="side">right</SetVariable></Template>
               <Template src="skin:deck.xml"><SetVariable name="channel">4</SetVariable><SetVariable name="side">right</SetVariable></Template>

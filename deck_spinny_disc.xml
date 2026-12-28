@@ -1,0 +1,18 @@
+<Template>
+  <WidgetGroup>
+    <Layout>vertical</Layout>
+    <SizePolicy>me,me</SizePolicy>
+    <Children>
+      <Spinny>
+        <ObjectName>DeckSpinny</ObjectName>
+        <Channel><Variable name="channel"/></Channel>
+        <Size>0me,0me</Size>
+        <SizePolicy>me,me</SizePolicy>
+        <PathBackground scalemode="STRETCH_ASPECT">skin:icons/spinny_bg.svg</PathBackground>
+        <PathMask scalemode="STRETCH_ASPECT">skin:icons/spinny_mask.svg</PathMask>
+        <PathForeground>skin:icons/spinny_fg.svg</PathForeground>
+        <ShowCoverControl>[Skin],show_coverart</ShowCoverControl>
+      </Spinny>
+    </Children>
+  </WidgetGroup>
+</Template>

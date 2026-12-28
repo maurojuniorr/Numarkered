@@ -17,6 +17,7 @@
         <PlayedOverlayColor>#40FFFFFF</PlayedOverlayColor>
         <PlayPosColor>#FFFFFF</PlayPosColor>
         <EndOfTrackColor>#EF4444</EndOfTrackColor>
+        <Connection><ConfigKey>[Channel<Variable name="channel"/>],playposition</ConfigKey><EmitOnDownPress>false</EmitOnDownPress></Connection>
         <Mark><Control>cue_point</Control><Color>#FF6B35</Color></Mark>
         <Mark><Control>hotcue_1_position</Control><Text>1</Text><Color>#00FFFF</Color></Mark>
         <Mark><Control>hotcue_2_position</Control><Text>2</Text><Color>#00FF44</Color></Mark>

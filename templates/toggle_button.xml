@@ -19,9 +19,8 @@ Enhanced for responsiveness.
     <TooltipId><Variable name="TooltipId"/></TooltipId>
     <ObjectName><Variable name="ObjectName"/></ObjectName>
     <Size><Variable name="Size"/></Size>
-    <SizePolicy>f,f</SizePolicy>
-    <MinimumSize>24,24</MinimumSize>
-    <MaximumSize>32,32</MaximumSize>
+    <SizePolicy>me,me</SizePolicy>
+    <MinimumSize>36,40</MinimumSize>
     <NumberStates>2</NumberStates>
     <State>
       <Number>0</Number>

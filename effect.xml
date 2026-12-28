@@ -19,11 +19,11 @@
             <EffectUnit><Variable name="unit"/></EffectUnit>
             <Effect><Variable name="effect"/></Effect>
             <Elide>right</Elide>
-            <Size>0me,10p</Size> 
+            <Size>0me,36f</Size>
             
-            <MaximumSize>-1,23</MaximumSize>
+            <MaximumSize>-1,36</MaximumSize>
             
-            <MinimumSize>-1,23</MinimumSize>
+            <MinimumSize>-1,36</MinimumSize>
             
           </EffectSelector>
         </Children>
@@ -51,7 +51,7 @@
 
           <PushButton>
             <ObjectName>EffectToggle</ObjectName>
-            <Size>0me,28p</Size>
+            <Size>0me,38f</Size>
             <NumberStates>2</NumberStates>
             <State>
               <Number>0</Number>

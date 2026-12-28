@@ -1,0 +1,27 @@
+<Template>
+  <WidgetGroup><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy>
+    <Connection><ConfigKey>[Sampler<Variable name="sampler"/>],hotcue_focus</ConfigKey><BindProperty>visible</BindProperty><Transform><IsEqual><Variable name="cue"/></IsEqual></Transform></Connection>
+    <Children>
+      <PushButton><ObjectName>SamplerPadPlay</ObjectName><SizePolicy>me,me</SizePolicy><MinimumSize>40,32</MinimumSize><NumberStates>1</NumberStates><State><Number>0</Number><Text></Text></State>
+        <Connection><ConfigKey>[Skin],sampler_pad_mode_<Variable name="sampler"/></ConfigKey><BindProperty>visible</BindProperty><Transform><Not/></Transform></Connection>
+        <Connection><ConfigKey>[Sampler<Variable name="sampler"/>],hotcue_<Variable name="cue"/>_status</ConfigKey><BindProperty>enabled</BindProperty></Connection>
+        <Connection><ConfigKey>[Sampler<Variable name="sampler"/>],hotcue_<Variable name="cue"/>_activate</ConfigKey><ButtonState>LeftButton</ButtonState><EmitOnPressAndRelease>true</EmitOnPressAndRelease><ConnectValueToWidget>false</ConnectValueToWidget></Connection>
+        <Connection><ConfigKey>[Skin],sampler_select_<Variable name="sampler"/></ConfigKey><ButtonState>LeftButton</ButtonState><EmitOnDownPress>true</EmitOnDownPress><ConnectValueToWidget>false</ConnectValueToWidget></Connection>
+      </PushButton>
+      <WidgetGroup><Layout>vertical</Layout><SizePolicy>me,me</SizePolicy>
+        <Connection><ConfigKey>[Skin],sampler_pad_mode_<Variable name="sampler"/></ConfigKey><BindProperty>visible</BindProperty></Connection><Children>
+          <PushButton><ObjectName>SamplerPadPlay</ObjectName><SizePolicy>me,me</SizePolicy><MinimumSize>40,32</MinimumSize><NumberStates>1</NumberStates><State><Number>0</Number><Text></Text></State>
+            <Connection><ConfigKey>[Sampler<Variable name="sampler"/>],play</ConfigKey><BindProperty>visible</BindProperty><Transform><Not/></Transform></Connection>
+            <Connection><ConfigKey>[Sampler<Variable name="sampler"/>],hotcue_<Variable name="cue"/>_gotoandplay</ConfigKey><ButtonState>LeftButton</ButtonState><EmitOnPressAndRelease>true</EmitOnPressAndRelease><ConnectValueToWidget>false</ConnectValueToWidget></Connection>
+            <Connection><ConfigKey>[Skin],sampler_select_<Variable name="sampler"/></ConfigKey><ButtonState>LeftButton</ButtonState><EmitOnDownPress>true</EmitOnDownPress><ConnectValueToWidget>false</ConnectValueToWidget></Connection>
+          </PushButton>
+          <PushButton><ObjectName>SamplerPadPlay</ObjectName><SizePolicy>me,me</SizePolicy><MinimumSize>40,32</MinimumSize><NumberStates>1</NumberStates><State><Number>0</Number><Text></Text></State>
+            <Connection><ConfigKey>[Sampler<Variable name="sampler"/>],play</ConfigKey><BindProperty>visible</BindProperty></Connection>
+            <Connection><ConfigKey>[Sampler<Variable name="sampler"/>],hotcue_<Variable name="cue"/>_gotoandstop</ConfigKey><ButtonState>LeftButton</ButtonState><EmitOnPressAndRelease>true</EmitOnPressAndRelease><ConnectValueToWidget>false</ConnectValueToWidget></Connection>
+            <Connection><ConfigKey>[Skin],sampler_select_<Variable name="sampler"/></ConfigKey><ButtonState>LeftButton</ButtonState><EmitOnDownPress>true</EmitOnDownPress><ConnectValueToWidget>false</ConnectValueToWidget></Connection>
+          </PushButton>
+        </Children>
+      </WidgetGroup>
+    </Children>
+  </WidgetGroup>
+</Template>
