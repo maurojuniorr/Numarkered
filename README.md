@@ -8,7 +8,7 @@ This project is a fork of [schmic/Pioneered](https://github.com/schmic/Pioneered
 
 ![Numarkered overview](skin_preview.png)
 
-![Numarkered library browser](skin_preview2.png)
+![Numarkered library browser](skin_preview_browser.png)
 
 ![Numarkered sampler](skin_preview_sampler.png)
 
