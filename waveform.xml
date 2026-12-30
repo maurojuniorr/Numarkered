@@ -545,52 +545,6 @@
         </WidgetStack>
       </Children>
     </WidgetGroup>
-    <WidgetGroup><Layout>stacked</Layout><SizePolicy>me,me</SizePolicy><Children>
-      <WidgetGroup><Layout>horizontal</Layout><SizePolicy>me,me</SizePolicy><Children>
-        <WidgetGroup><Size>0me,0me</Size></WidgetGroup>
-
-    <WidgetGroup>
-      <ObjectName>WaveformLoopIndividualContainer</ObjectName>
-      <Layout>horizontal</Layout><Size>0min,0me</Size><SizePolicy>min,me</SizePolicy>
-      <Connection><ConfigKey>[Skin],show_loop_panel</ConfigKey><Transform><Not/></Transform><BindProperty>visible</BindProperty></Connection>
-      <Children>
-    <WidgetGroup>
-      <ObjectName>WaveformLoopPanel</ObjectName>
-      <Layout>vertical</Layout>
-      <Size>210f,0me</Size>
-      <SizePolicy>f,me</SizePolicy>
-      <Connection>
-        <ConfigKey>[Channel<Variable name="channel" />],loop_enabled</ConfigKey>
-        <BindProperty>visible</BindProperty>
-      </Connection>
-      <Children>
-        <Template src="skin:loop_deck.xml">
-          <SetVariable name="channel">
-            <Variable name="channel" />
-          </SetVariable>
-        </Template>
-      </Children>
-    </WidgetGroup>
-      </Children>
-    </WidgetGroup>
-    <WidgetGroup>
-      <ObjectName>WaveformLoopAllPanel</ObjectName>
-      <Layout>vertical</Layout>
-      <Size>210f,0me</Size>
-      <SizePolicy>f,me</SizePolicy>
-      <Connection>
-        <ConfigKey>[Skin],show_loop_panel</ConfigKey>
-        <BindProperty>visible</BindProperty>
-      </Connection>
-      <Children>
-        <Template src="skin:loop_deck.xml">
-          <SetVariable name="channel">
-            <Variable name="channel" />
-          </SetVariable>
-        </Template>
-      </Children>
-    </WidgetGroup>
-<WidgetGroup><Size>220f,0me</Size><Connection><ConfigKey>[Skin],show_effects</ConfigKey><BindProperty>visible</BindProperty></Connection></WidgetGroup></Children></WidgetGroup>
     <Visual>
       <TooltipId>waveform_display</TooltipId>
       <ObjectName>Waveform<Variable name="channel" />
@@ -697,7 +651,21 @@
         <DisabledOpacity>0.4</DisabledOpacity>
       </MarkRange>
     </Visual>
-    </Children></WidgetGroup>
+    <WidgetGroup>
+      <ObjectName>WaveformLoopAllPanel</ObjectName>
+      <Layout>vertical</Layout>
+      <Size>210f,0me</Size>
+      <SizePolicy>f,me</SizePolicy>
+      <Connection>
+        <ConfigKey>[Skin],show_loop_panel</ConfigKey>
+        <BindProperty>visible</BindProperty>
+      </Connection>
+      <Children>
+        <Template src="skin:loop_deck.xml">
+          <SetVariable name="channel"><Variable name="channel" /></SetVariable>
+        </Template>
+      </Children>
+    </WidgetGroup>
   </Children>
 </WidgetGroup>
 
