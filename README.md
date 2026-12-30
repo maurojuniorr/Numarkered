@@ -6,9 +6,11 @@ This project is a fork of [schmic/Pioneered](https://github.com/schmic/Pioneered
 
 ## Screenshots
 
-![skin_preview](skin_preview.png)
+![Numarkered overview](skin_preview.png)
 
-![skin_preview](skin_preview2.png)
+![Numarkered library browser](skin_preview2.png)
+
+![Numarkered sampler](skin_preview_sampler.png)
 
 ## Features
 
